@@ -137,6 +137,10 @@ const config = {
             transform: 'translateX(100%)',
             opacity: '0'
           }
+        },
+        'wave-pulse': {
+          '0%, 100%': { opacity: '0.4' },
+          '50%': { opacity: '0.7' },
         }
       },
       animation: {
@@ -145,7 +149,8 @@ const config = {
         'collapse-down': 'collapse-down 0.1s ease-in-out',
         'collapse-up': 'collapse-up 0.1s ease-in-out',
         'slide-in-right': 'slide-in-right 0.2s ease-out',
-        'slide-out-right': 'slide-out-right 0.2s ease-out'
+        'slide-out-right': 'slide-out-right 0.2s ease-out',
+        'wave-pulse': 'wave-pulse 4s ease-in-out infinite'
       },
       fontFamily: {
         sans: ['var(--font-sans)', ...fontFamily.sans]
