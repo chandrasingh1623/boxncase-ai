@@ -1,5 +1,11 @@
-import { LandingPage } from '@/components/landing-page'
+import { generateId } from 'ai'
 
-export default function Page() {
-  return <LandingPage />
+import { getModels } from '@/lib/config/models'
+
+import { Chat } from '@/components/chat'
+
+export default async function Page() {
+  const id = generateId()
+  const models = await getModels()
+  return <Chat id={id} models={models} />
 }

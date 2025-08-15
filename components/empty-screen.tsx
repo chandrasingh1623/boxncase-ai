@@ -1,25 +1,30 @@
-import { ArrowRight } from 'lucide-react'
-
+import { ArrowRight, ChefHat, Utensils, BookOpen, Search } from 'lucide-react'
+import { Waves } from '@/components/ui/waves'
 import { Button } from '@/components/ui/button'
 
 const exampleMessages = [
   {
-    heading: 'What is DeepSeek R1?',
-    message: 'What is DeepSeek R1?'
+    heading: 'Find me a quick pasta recipe',
+    message: 'Find me a quick pasta recipe for dinner',
+    icon: Utensils
   },
   {
-    heading: 'Why is Nvidia growing rapidly?',
-    message: 'Why is Nvidia growing rapidly?'
+    heading: 'What can I make with chicken and rice?',
+    message: 'What can I make with chicken and rice?',
+    icon: ChefHat
   },
   {
-    heading: 'Tesla vs Rivian',
-    message: 'Tesla vs Rivian'
+    heading: 'Explain different cooking techniques',
+    message: 'Explain different cooking techniques like sautéing, braising, and roasting',
+    icon: BookOpen
   },
   {
-    heading: 'Summary: https://arxiv.org/pdf/2501.05707',
-    message: 'Summary: https://arxiv.org/pdf/2501.05707'
+    heading: 'Search for vegan dessert recipes',
+    message: 'Search for easy vegan dessert recipes',
+    icon: Search
   }
 ]
+
 export function EmptyScreen({
   submitMessage,
   className
@@ -28,23 +33,53 @@ export function EmptyScreen({
   className?: string
 }) {
   return (
-    <div className={`mx-auto w-full transition-all ${className}`}>
-      <div className="bg-background p-2">
-        <div className="mt-2 flex flex-col items-start space-y-2 mb-4">
-          {exampleMessages.map((message, index) => (
-            <Button
-              key={index}
-              variant="link"
-              className="h-auto p-0 text-base"
-              name={message.message}
-              onClick={async () => {
-                submitMessage(message.message)
-              }}
-            >
-              <ArrowRight size={16} className="mr-2 text-muted-foreground" />
-              {message.heading}
-            </Button>
-          ))}
+    <div className={`relative mx-auto w-full h-full transition-all ${className}`}>
+      <Waves 
+        lineColor="hsl(var(--foreground) / 0.08)"
+        waveSpeedX={0.008}
+        waveSpeedY={0.004}
+        waveAmpX={30}
+        waveAmpY={15}
+        xGap={15}
+        yGap={45}
+        className="absolute inset-0"
+      />
+      
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
+        <div className="max-w-3xl text-center mb-8">
+          <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
+          
+          <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+            Meet Your Culinary Copilot
+          </h1>
+          
+          <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground">
+            Discover recipes, explore cooking techniques, and get personalized culinary assistance powered by AI
+          </p>
+        </div>
+
+        <div className="w-full max-w-2xl">
+          <h3 className="mb-4 text-sm font-medium text-muted-foreground text-center">
+            Try asking me:
+          </h3>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {exampleMessages.map((message, index) => {
+              const Icon = message.icon
+              return (
+                <Button
+                  key={index}
+                  variant="outline"
+                  className="h-auto p-4 justify-start text-left hover:bg-accent"
+                  onClick={async () => {
+                    submitMessage(message.message)
+                  }}
+                >
+                  <Icon size={20} className="mr-3 text-primary shrink-0" />
+                  <span className="text-sm">{message.heading}</span>
+                </Button>
+              )
+            })}
+          </div>
         </div>
       </div>
     </div>
