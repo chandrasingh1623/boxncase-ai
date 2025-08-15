@@ -46,40 +46,44 @@ export function EmptyScreen({
         className="absolute inset-0"
       />
       
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 pb-32">
-        <div className="max-w-3xl text-center mb-8">
-          <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
-          
-          <h1 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-            Meet Your Culinary Copilot
-          </h1>
-          
-          <p className="mx-auto mb-8 max-w-2xl text-lg text-muted-foreground">
-            Discover recipes, explore cooking techniques, and get personalized culinary assistance powered by AI
-          </p>
-        </div>
+      <div className="relative z-10 flex h-full items-center justify-center px-4 pb-32">
+        <div className="w-full max-w-3xl mx-auto">
+          <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-8 md:p-12">
+            <div className="text-center mb-8">
+              <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
+              
+              <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+                Meet Your Culinary Copilot
+              </h1>
+              
+              <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
+                Discover recipes, explore cooking techniques, and get personalized culinary assistance powered by AI
+              </p>
+            </div>
 
-        <div className="w-full max-w-2xl">
-          <h3 className="mb-4 text-sm font-medium text-muted-foreground text-center">
-            Try asking me:
-          </h3>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {exampleMessages.map((message, index) => {
-              const Icon = message.icon
-              return (
-                <Button
-                  key={index}
-                  variant="outline"
-                  className="h-auto p-4 justify-start text-left hover:bg-accent"
-                  onClick={async () => {
-                    submitMessage(message.message)
-                  }}
-                >
-                  <Icon size={20} className="mr-3 text-primary shrink-0" />
-                  <span className="text-sm">{message.heading}</span>
-                </Button>
-              )
-            })}
+            <div className="w-full">
+              <h3 className="mb-4 text-sm font-medium text-muted-foreground text-center">
+                Try asking me:
+              </h3>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {exampleMessages.map((message, index) => {
+                  const Icon = message.icon
+                  return (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50"
+                      onClick={async () => {
+                        submitMessage(message.message)
+                      }}
+                    >
+                      <Icon size={20} className="mr-3 text-primary shrink-0" />
+                      <span className="text-sm">{message.heading}</span>
+                    </Button>
+                  )
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </div>
