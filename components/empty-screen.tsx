@@ -1,6 +1,7 @@
-import { ArrowRight, ChefHat, Utensils, BookOpen, Search } from 'lucide-react'
-import { Waves } from '@/components/ui/waves'
+import { ArrowRight, BookOpen, ChefHat, Search, Utensils } from 'lucide-react'
+
 import { Button } from '@/components/ui/button'
+import { Waves } from '@/components/ui/waves'
 
 const exampleMessages = [
   {
