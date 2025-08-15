@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 
 import { ChatMessages } from './chat-messages'
 import { ChatPanel } from './chat-panel'
+import { EmptyScreen } from './empty-screen'
 
 // Define section structure
 interface ChatSection {
@@ -210,17 +211,28 @@ export function Chat({
       )}
       data-testid="full-chat"
     >
-      <ChatMessages
-        sections={sections}
-        data={data}
-        onQuerySelect={onQuerySelect}
-        isLoading={isLoading}
-        chatId={id}
-        addToolResult={addToolResult}
-        scrollContainerRef={scrollContainerRef}
-        onUpdateMessage={handleUpdateAndReloadMessage}
-        reload={handleReloadFrom}
-      />
+      {messages.length === 0 ? (
+        <EmptyScreen
+          submitMessage={(message: string) => {
+            append({
+              role: 'user',
+              content: message
+            })
+          }}
+        />
+      ) : (
+        <ChatMessages
+          sections={sections}
+          data={data}
+          onQuerySelect={onQuerySelect}
+          isLoading={isLoading}
+          chatId={id}
+          addToolResult={addToolResult}
+          scrollContainerRef={scrollContainerRef}
+          onUpdateMessage={handleUpdateAndReloadMessage}
+          reload={handleReloadFrom}
+        />
+      )}
       <ChatPanel
         input={input}
         handleInputChange={handleInputChange}

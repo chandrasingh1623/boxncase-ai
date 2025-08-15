@@ -33,7 +33,7 @@ export function EmptyScreen({
   className?: string
 }) {
   return (
-    <div className={`relative mx-auto w-full h-full transition-all ${className}`}>
+    <div className={`absolute inset-0 mx-auto w-full transition-all ${className}`}>
       <Waves 
         lineColor="hsl(var(--foreground) / 0.08)"
         waveSpeedX={0.008}
@@ -45,7 +45,7 @@ export function EmptyScreen({
         className="absolute inset-0"
       />
       
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
+      <div className="relative z-10 flex h-full flex-col items-center justify-center px-4 pb-32">
         <div className="max-w-3xl text-center mb-8">
           <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
           
