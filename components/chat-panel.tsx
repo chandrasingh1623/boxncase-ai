@@ -114,12 +114,12 @@ export function ChatPanel({
     <div
       className={cn(
         'w-full bg-background group/form-container shrink-0',
-        messages.length > 0 ? 'sticky bottom-0 px-2 pb-4' : 'absolute bottom-0 left-0 right-0 px-6 pb-6'
+        messages.length > 0 ? 'sticky bottom-0 px-2 pb-4' : 'absolute bottom-0 left-0 right-0 px-6 pb-6 flex items-end justify-center'
       )}
     >
       <form
         onSubmit={handleSubmit}
-        className={cn('max-w-3xl w-full mx-auto relative')}
+        className={cn('max-w-3xl w-full', messages.length === 0 ? 'relative' : 'mx-auto relative')}
       >
         {/* Scroll to bottom button - only shown when showScrollToBottomButton is true */}
         {showScrollToBottomButton && messages.length > 0 && (

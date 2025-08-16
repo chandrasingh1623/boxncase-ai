@@ -36,7 +36,7 @@ export function EmptyScreen({
   return (
     <div className={`absolute inset-0 mx-auto w-full transition-all ${className}`}>
       <Waves 
-        lineColor="hsl(var(--foreground) / 0.08)"
+        lineColor="#3264B7"
         waveSpeedX={0.008}
         waveSpeedY={0.004}
         waveAmpX={30}
@@ -45,6 +45,34 @@ export function EmptyScreen({
         yGap={45}
         className="absolute inset-0"
       />
+      
+      {/* Triangle Logo */}
+      <div className="absolute top-4 left-4 z-20">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="triangleClip">
+              <path d="M10 50 L30 10 L50 50 Z" />
+            </clipPath>
+          </defs>
+          <rect 
+            x="5" 
+            y="5" 
+            width="50" 
+            height="50" 
+            rx="8" 
+            ry="8" 
+            fill="#499C70" 
+            clipPath="url(#triangleClip)"
+          />
+          <path 
+            d="M10 50 L30 10 L50 50 Z" 
+            fill="#499C70" 
+            stroke="none" 
+            strokeLinejoin="round" 
+            strokeLinecap="round" 
+          />
+        </svg>
+      </div>
       
       <div className="relative z-10 flex h-full items-center justify-center px-4 pb-32">
         <div className="w-full max-w-3xl mx-auto">
