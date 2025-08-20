@@ -113,8 +113,8 @@ export function ChatPanel({
   return (
     <div
       className={cn(
-        'w-full bg-background group/form-container shrink-0',
-        messages.length > 0 ? 'sticky bottom-0 px-2 pb-4' : 'absolute bottom-0 left-0 right-0 px-6 pb-6 flex items-end justify-center'
+        'w-full group/form-container shrink-0',
+        messages.length > 0 ? 'sticky bottom-0 px-2 pb-4 bg-background' : 'absolute bottom-8 left-0 right-0 px-6 flex items-end justify-center'
       )}
     >
       <form

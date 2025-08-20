@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, ChefHat, Search, Utensils } from 'lucide-react'
+import Image from 'next/image'
 
 import { Button } from '@/components/ui/button'
 import { Waves } from '@/components/ui/waves'
@@ -46,37 +47,32 @@ export function EmptyScreen({
         className="absolute inset-0"
       />
       
-      {/* Triangle Logo */}
+      {/* BNC Triangle Logo */}
       <div className="absolute top-4 left-4 z-20">
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <clipPath id="triangleClip">
-              <path d="M10 50 L30 10 L50 50 Z" />
-            </clipPath>
-          </defs>
-          <rect 
-            x="5" 
-            y="5" 
-            width="50" 
-            height="50" 
-            rx="8" 
-            ry="8" 
-            fill="#499C70" 
-            clipPath="url(#triangleClip)"
-          />
-          <path 
-            d="M10 50 L30 10 L50 50 Z" 
-            fill="#499C70" 
-            stroke="none" 
-            strokeLinejoin="round" 
-            strokeLinecap="round" 
-          />
-        </svg>
+        <Image 
+          src="/bnctriangle.png" 
+          alt="BNC Logo" 
+          width={60} 
+          height={60}
+          className="object-contain"
+        />
       </div>
       
-      <div className="relative z-10 flex h-full items-center justify-center px-4 pb-32">
-        <div className="w-full max-w-3xl mx-auto">
-          <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-8 md:p-12">
+      <div className="relative z-10 flex h-full items-center justify-center px-4">
+        <div className="w-full max-w-3xl mx-auto mb-24">
+          <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-8 md:p-12 relative">
+            {/* Powered by BNC */}
+            <div className="absolute top-4 right-4 flex items-center gap-2 text-xs text-muted-foreground">
+              <span>Powered by</span>
+              <Image 
+                src="/bnclogo.png" 
+                alt="BNC" 
+                width={40} 
+                height={20}
+                className="object-contain"
+              />
+            </div>
+            
             <div className="text-center mb-8">
               <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
               
