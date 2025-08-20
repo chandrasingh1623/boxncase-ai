@@ -1,5 +1,6 @@
-import { ArrowRight, BookOpen, ChefHat, Search, Utensils } from 'lucide-react'
 import Image from 'next/image'
+
+import { ArrowRight, BookOpen, ChefHat, Search, Utensils } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Waves } from '@/components/ui/waves'
