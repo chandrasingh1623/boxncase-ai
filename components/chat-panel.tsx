@@ -113,7 +113,7 @@ export function ChatPanel({
   return (
     <div
       className={cn(
-        'w-full group/form-container shrink-0',
+        'w-full group/form-container shrink-0 z-50',
         messages.length > 0 ? 'sticky bottom-0 px-2 pb-4 bg-background' : 'absolute bottom-8 left-0 right-0 px-6 flex items-end justify-center'
       )}
     >
@@ -135,7 +135,7 @@ export function ChatPanel({
           </Button>
         )}
 
-        <div className="relative flex flex-col w-full gap-2 bg-muted rounded-3xl border border-input">
+        <div className="relative flex flex-col w-full gap-2 bg-muted rounded-3xl border border-input z-50">
           <Textarea
             ref={inputRef}
             name="input"
@@ -176,7 +176,7 @@ export function ChatPanel({
           {/* Bottom menu area */}
           <div className="flex items-center justify-between p-3">
             <div className="flex items-center gap-2">
-              <ModelSelector models={models || []} />
+              {/* <ModelSelector models={models || []} /> */}
               <SearchModeToggle />
             </div>
             <div className="flex items-center gap-2">

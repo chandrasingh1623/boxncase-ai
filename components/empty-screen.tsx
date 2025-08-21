@@ -1,30 +1,30 @@
 import Image from 'next/image'
 
-import { ArrowRight, BookOpen, ChefHat, Search, Utensils } from 'lucide-react'
+import { Package, TrendingUp, Cheese, Users } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Waves } from '@/components/ui/waves'
 
 const exampleMessages = [
   {
-    heading: 'Find me a quick pasta recipe',
-    message: 'Find me a quick pasta recipe for dinner',
-    icon: Utensils
+    heading: 'Show me best-selling snacks for offices.',
+    message: 'Show me best-selling snacks for offices.',
+    icon: Package
   },
   {
-    heading: 'What can I make with chicken and rice?',
-    message: 'What can I make with chicken and rice?',
-    icon: ChefHat
+    heading: 'Popular Mediterranean items this month?',
+    message: 'Popular Mediterranean items this month?',
+    icon: TrendingUp
   },
   {
-    heading: 'Explain different cooking techniques',
-    message: 'Explain different cooking techniques like sautéing, braising, and roasting',
-    icon: BookOpen
+    heading: 'New arrivals in specialty cheeses.',
+    message: 'New arrivals in specialty cheeses.',
+    icon: Cheese
   },
   {
-    heading: 'Search for vegan dessert recipes',
-    message: 'Search for easy vegan dessert recipes',
-    icon: Search
+    heading: 'Kid-friendly bulk snacks for camps.',
+    message: 'Kid-friendly bulk snacks for camps.',
+    icon: Users
   }
 ]
 
@@ -48,13 +48,13 @@ export function EmptyScreen({
         className="absolute inset-0"
       />
       
-      {/* BNC Triangle Logo */}
+      {/* BNC Full Logo */}
       <div className="absolute top-4 left-4 z-20">
         <Image 
-          src="/bnctriangle.png" 
-          alt="BNC Logo" 
-          width={60} 
-          height={60}
+          src="/bnclogo.png" 
+          alt="BoxNCase" 
+          width={120} 
+          height={40}
           className="object-contain"
         />
       </div>
@@ -63,26 +63,26 @@ export function EmptyScreen({
         <div className="w-full max-w-3xl mx-auto mb-24">
           <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-8 md:p-12 relative">
             {/* Powered by BNC */}
-            <div className="absolute top-4 right-4 flex items-center gap-2 text-xs text-muted-foreground">
+            <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground">
               <span>Powered by</span>
               <Image 
-                src="/bnclogo.png" 
+                src="/bnctriangle.png" 
                 alt="BNC" 
-                width={40} 
+                width={20} 
                 height={20}
                 className="object-contain"
               />
             </div>
             
             <div className="text-center mb-8">
-              <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
+              <Package className="w-16 h-16 mx-auto mb-6 text-primary" />
               
               <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-                Meet Your Culinary Copilot
+                Your Wholesale Food Assistant
               </h1>
               
               <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
-                Discover recipes, explore cooking techniques, and get personalized culinary assistance powered by AI
+                Discover bulk food products, explore specialty items, and get personalized recommendations for your business
               </p>
             </div>
 
