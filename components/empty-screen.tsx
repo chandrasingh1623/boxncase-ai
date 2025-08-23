@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { Package, TrendingUp, Cheese, Users } from 'lucide-react'
+import { Package, ShoppingCart, TrendingUp, Users } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Waves } from '@/components/ui/waves'
@@ -19,7 +19,7 @@ const exampleMessages = [
   {
     heading: 'New arrivals in specialty cheeses.',
     message: 'New arrivals in specialty cheeses.',
-    icon: Cheese
+    icon: ShoppingCart
   },
   {
     heading: 'Kid-friendly bulk snacks for camps.',
