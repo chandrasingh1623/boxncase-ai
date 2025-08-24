@@ -100,26 +100,29 @@ export function Chat({
     return result
   }, [messages])
 
+  // Handle scroll events
+  const handleScroll = useCallback(() => {
+    const container = scrollContainerRef.current
+    if (!container) return
+    const { scrollTop, scrollHeight, clientHeight } = container
+    const threshold = 50 // threshold in pixels
+    if (scrollHeight - scrollTop - clientHeight < threshold) {
+      setIsAtBottom(true)
+    } else {
+      setIsAtBottom(false)
+    }
+  }, [])
+
   // Detect if scroll container is at the bottom
   useEffect(() => {
     const container = scrollContainerRef.current
     if (!container) return
 
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = container
-      const threshold = 50 // threshold in pixels
-      if (scrollHeight - scrollTop - clientHeight < threshold) {
-        setIsAtBottom(true)
-      } else {
-        setIsAtBottom(false)
-      }
-    }
-
     container.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll() // Set initial state
 
     return () => container.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [handleScroll])
 
   // Scroll to the section when a new user message is sent
   useEffect(() => {
