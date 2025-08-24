@@ -114,7 +114,7 @@ export function ChatPanel({
     <div
       className={cn(
         'w-full group/form-container shrink-0 z-50',
-        messages.length > 0 ? 'sticky bottom-0 px-2 pb-4 bg-background' : 'absolute bottom-8 left-0 right-0 px-6 flex items-end justify-center'
+        messages.length > 0 ? 'absolute bottom-0 left-0 right-0 px-6 pb-6' : 'absolute bottom-8 left-0 right-0 px-6 flex items-end justify-center'
       )}
     >
       <form
@@ -135,7 +135,12 @@ export function ChatPanel({
           </Button>
         )}
 
-        <div className="relative flex flex-col w-full gap-2 bg-muted rounded-3xl border border-input z-50">
+        <div className={cn(
+          "relative flex flex-col w-full gap-2 rounded-3xl border border-input z-50 transition-all duration-300",
+          messages.length > 0 
+            ? "bg-background/90 backdrop-blur-md" 
+            : "bg-muted/80 backdrop-blur-sm"
+        )}>
           <Textarea
             ref={inputRef}
             name="input"

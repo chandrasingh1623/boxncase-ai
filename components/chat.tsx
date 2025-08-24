@@ -11,6 +11,7 @@ import { CHAT_ID } from '@/lib/constants'
 import { Model } from '@/lib/types/models'
 import { cn } from '@/lib/utils'
 
+import { ChatContainer } from './chat-container'
 import { ChatMessages } from './chat-messages'
 import { ChatPanel } from './chat-panel'
 import { EmptyScreen } from './empty-screen'
@@ -204,35 +205,33 @@ export function Chat({
   }
 
   return (
-    <div
-      className={cn(
-        'relative flex h-full min-w-0 flex-1 flex-col',
-        messages.length === 0 ? 'items-center justify-center' : ''
-      )}
-      data-testid="full-chat"
-    >
-      {messages.length === 0 ? (
-        <EmptyScreen
-          submitMessage={(message: string) => {
-            append({
-              role: 'user',
-              content: message
-            })
-          }}
-        />
-      ) : (
-        <ChatMessages
-          sections={sections}
-          data={data}
-          onQuerySelect={onQuerySelect}
-          isLoading={isLoading}
-          chatId={id}
-          addToolResult={addToolResult}
-          scrollContainerRef={scrollContainerRef}
-          onUpdateMessage={handleUpdateAndReloadMessage}
-          reload={handleReloadFrom}
-        />
-      )}
+    <div className="relative flex h-full min-w-0 flex-1">
+      <ChatContainer hasMessages={messages.length > 0}>
+        {messages.length === 0 ? (
+          <EmptyScreen
+            submitMessage={(message: string) => {
+              append({
+                role: 'user',
+                content: message
+              })
+            }}
+          />
+        ) : (
+          <div ref={scrollContainerRef} onScroll={handleScroll} className="h-full">
+            <ChatMessages
+              sections={sections}
+              data={data}
+              onQuerySelect={onQuerySelect}
+              isLoading={isLoading}
+              chatId={id}
+              addToolResult={addToolResult}
+              scrollContainerRef={scrollContainerRef}
+              onUpdateMessage={handleUpdateAndReloadMessage}
+              reload={handleReloadFrom}
+            />
+          </div>
+        )}
+      </ChatContainer>
       <ChatPanel
         input={input}
         handleInputChange={handleInputChange}
