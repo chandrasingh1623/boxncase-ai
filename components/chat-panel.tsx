@@ -113,13 +113,13 @@ export function ChatPanel({
   return (
     <div
       className={cn(
-        'w-full group/form-container shrink-0 z-50',
-        messages.length > 0 ? 'absolute bottom-0 left-0 right-0 px-6 pb-6' : 'absolute bottom-8 left-0 right-0 px-6 flex items-end justify-center'
+        'w-full group/form-container shrink-0 z-50 transition-all duration-500 ease-in-out',
+        'absolute bottom-0 left-0 right-0 px-6 pb-6'
       )}
     >
       <form
         onSubmit={handleSubmit}
-        className={cn('max-w-3xl w-full', messages.length === 0 ? 'relative' : 'mx-auto relative')}
+        className="max-w-3xl w-full mx-auto relative transition-all duration-500 ease-in-out"
       >
         {/* Scroll to bottom button - only shown when showScrollToBottomButton is true */}
         {showScrollToBottomButton && messages.length > 0 && (
@@ -136,9 +136,9 @@ export function ChatPanel({
         )}
 
         <div className={cn(
-          "relative flex flex-col w-full gap-2 rounded-3xl border border-input z-50 transition-all duration-300",
+          "relative flex flex-col w-full gap-2 rounded-3xl border border-input z-50 transition-all duration-500 ease-in-out",
           messages.length > 0 
-            ? "bg-background/90 backdrop-blur-md" 
+            ? "bg-background/90 backdrop-blur-md shadow-lg" 
             : "bg-muted/80 backdrop-blur-sm"
         )}>
           <Textarea

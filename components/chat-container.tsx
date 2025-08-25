@@ -38,20 +38,26 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       </div>
       
       {/* Main Content */}
-      <div className={cn(
-        "relative z-10 flex h-full flex-col",
-        hasMessages ? "justify-start pt-20" : "items-center justify-center"
-      )}>
-        {hasMessages && (
-          <div className="flex-1 overflow-y-auto px-4">
-            <div className="mx-auto max-w-3xl">
-              <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-4 md:p-6 mb-24">
+      <div className="relative z-10 flex h-full flex-col items-center justify-center">
+        <div className={cn(
+          "w-full transition-all duration-500 ease-in-out",
+          hasMessages ? "flex-1 overflow-y-auto px-4 pt-20 pb-24" : "max-w-3xl px-4 mb-20"
+        )}>
+          <div className={cn(
+            "mx-auto transition-all duration-500 ease-in-out",
+            hasMessages ? "max-w-3xl" : "w-full"
+          )}>
+            {hasMessages ? (
+              <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-4 md:p-6 transition-all duration-500 ease-in-out">
                 {children}
               </div>
-            </div>
+            ) : (
+              <div className="transition-all duration-500 ease-in-out">
+                {children}
+              </div>
+            )}
           </div>
-        )}
-        {!hasMessages && children}
+        </div>
       </div>
     </div>
   )

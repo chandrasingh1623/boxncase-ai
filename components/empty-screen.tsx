@@ -36,8 +36,8 @@ export function EmptyScreen({
   className?: string
 }) {
   return (
-    <div className={`flex h-full items-center justify-center px-4 ${className}`}>
-      <div className="w-full max-w-3xl mx-auto mb-24">
+    <div className={`flex items-center justify-center ${className}`}>
+      <div className="w-full">
           <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-8 md:p-12 relative">
             {/* Powered by BNC */}
             <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground">
