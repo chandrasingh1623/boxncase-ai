@@ -38,24 +38,30 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center">
+      <div className="relative z-10 h-full flex flex-col">
+        {/* Content area that transitions smoothly */}
         <div className={cn(
-          "w-full transition-all duration-500 ease-in-out",
-          hasMessages ? "flex-1 overflow-y-auto px-4 pt-20 pb-24" : "max-w-3xl px-4 mb-20"
+          "transition-all duration-700 ease-out flex flex-col",
+          hasMessages ? "flex-1" : "h-full items-center justify-center"
         )}>
           <div className={cn(
-            "mx-auto transition-all duration-500 ease-in-out",
-            hasMessages ? "max-w-3xl" : "w-full"
+            "w-full px-4 transition-all duration-700 ease-out",
+            hasMessages ? "pt-20 pb-32 overflow-y-auto flex-1" : "max-w-3xl"
           )}>
-            {hasMessages ? (
-              <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-4 md:p-6 transition-all duration-500 ease-in-out">
-                {children}
-              </div>
-            ) : (
-              <div className="transition-all duration-500 ease-in-out">
-                {children}
-              </div>
-            )}
+            <div className={cn(
+              "mx-auto transition-all duration-700 ease-out transform",
+              hasMessages ? "max-w-3xl" : "w-full scale-100"
+            )}>
+              {hasMessages ? (
+                <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-4 md:p-6 animate-in fade-in-0 slide-in-from-bottom-4 duration-700">
+                  {children}
+                </div>
+              ) : (
+                <div className="animate-in fade-in-0 zoom-in-95 duration-500">
+                  {children}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

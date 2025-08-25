@@ -113,8 +113,8 @@ export function ChatPanel({
   return (
     <div
       className={cn(
-        'w-full group/form-container shrink-0 z-50 transition-all duration-500 ease-in-out',
-        'absolute bottom-0 left-0 right-0 px-6 pb-6'
+        'w-full group/form-container shrink-0 z-[100] transition-all duration-700 ease-out',
+        'fixed bottom-0 left-0 right-0 px-6 pb-6'
       )}
     >
       <form

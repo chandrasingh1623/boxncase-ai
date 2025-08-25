@@ -7,22 +7,22 @@ import { Waves } from '@/components/ui/waves'
 
 const exampleMessages = [
   {
-    heading: 'Show me best-selling snacks for offices.',
+    heading: 'Best office snacks',
     message: 'Show me best-selling snacks for offices.',
     icon: Package
   },
   {
-    heading: 'Popular Mediterranean items this month?',
+    heading: 'Mediterranean items',
     message: 'Popular Mediterranean items this month?',
     icon: TrendingUp
   },
   {
-    heading: 'New arrivals in specialty cheeses.',
+    heading: 'New specialty cheeses',
     message: 'New arrivals in specialty cheeses.',
     icon: ShoppingCart
   },
   {
-    heading: 'Kid-friendly bulk snacks for camps.',
+    heading: 'Bulk snacks for camps',
     message: 'Kid-friendly bulk snacks for camps.',
     icon: Users
   }
@@ -74,13 +74,13 @@ export function EmptyScreen({
                     <Button
                       key={index}
                       variant="outline"
-                      className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50"
+                      className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50 min-w-0"
                       onClick={async () => {
                         submitMessage(message.message)
                       }}
                     >
                       <Icon size={20} className="mr-3 text-primary shrink-0" />
-                      <span className="text-sm">{message.heading}</span>
+                      <span className="text-sm truncate">{message.heading}</span>
                     </Button>
                   )
                 })}
