@@ -113,3 +113,32 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Custom animations for smooth container growth */
+@keyframes growHeight {
+  from {
+    height: 500px;
+  }
+  to {
+    height: 600px;
+  }
+}
+
+@keyframes fadeOutContent {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.container-grow {
+  animation: growHeight 2s ease-in-out forwards;
+}
+
+.content-fade-out {
+  animation: fadeOutContent 1.5s ease-in-out forwards;
+}

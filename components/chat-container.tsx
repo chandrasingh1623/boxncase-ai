@@ -40,36 +40,33 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       {/* Main Content */}
       <div className="relative z-10 h-full flex items-center justify-center px-4">
         <div className="w-full max-w-3xl mx-auto">
-          {/* Outer container that maintains position */}
-          <div className="relative">
-            {/* Background container with smooth height transition */}
+          {/* Background container with animation */}
+          <div 
+            className={cn(
+              "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative overflow-hidden",
+              hasMessages && "container-grow"
+            )}
+            style={{
+              height: hasMessages ? undefined : '500px',
+              maxHeight: 'calc(100vh - 200px)'
+            }}
+          >
+            {/* Empty state content */}
             <div className={cn(
-              "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl overflow-hidden",
-              "transition-all duration-[2500ms] ease-out",
-              hasMessages 
-                ? "h-[calc(100vh-200px)] max-h-[700px]" 
-                : "h-auto"
+              "h-full flex items-center justify-center",
+              hasMessages && "content-fade-out"
             )}>
-              {/* Empty state content with fade out */}
-              <div className={cn(
-                "transition-opacity duration-[2000ms] ease-out absolute inset-0",
-                hasMessages ? "opacity-0 pointer-events-none" : "opacity-100"
-              )}>
-                {!hasMessages && children}
-              </div>
-              
-              {/* Chat content with fade in */}
-              <div className={cn(
-                "transition-opacity duration-[2000ms] ease-out delay-1000 absolute inset-0",
-                hasMessages ? "opacity-100" : "opacity-0 pointer-events-none"
-              )}>
-                {hasMessages && (
-                  <div className="p-4 md:p-6 h-full overflow-y-auto">
-                    {children}
-                  </div>
-                )}
-              </div>
+              {!hasMessages && children}
             </div>
+            
+            {/* Chat content that appears after animation */}
+            {hasMessages && (
+              <div className="absolute inset-0 animate-in fade-in-0 duration-[1500ms] delay-1000">
+                <div className="p-4 md:p-6 h-full overflow-y-auto">
+                  {children}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
