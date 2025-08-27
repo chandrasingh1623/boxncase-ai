@@ -36,57 +36,53 @@ export function EmptyScreen({
   className?: string
 }) {
   return (
-    <div className={`flex items-center justify-center ${className}`}>
-      <div className="w-full">
-          <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-8 md:p-12 relative">
-            {/* Powered by BNC */}
-            <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground">
-              <span>Powered by</span>
-              <Image 
-                src="/bnctriangle.png" 
-                alt="BNC" 
-                width={20} 
-                height={20}
-                className="object-contain"
-              />
-            </div>
-            
-            <div className="text-center mb-8">
-              <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
-              
-              <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-                Meet Your Culinary Copilot
-              </h1>
-              
-              <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
-                Discover bulk food products, explore specialty items, and get personalized recommendations for your business
-              </p>
-            </div>
+    <div className={`relative ${className}`}>
+      {/* Powered by BNC */}
+      <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground">
+        <span>Powered by</span>
+        <Image 
+          src="/bnctriangle.png" 
+          alt="BNC" 
+          width={20} 
+          height={20}
+          className="object-contain"
+        />
+      </div>
+      
+      <div className="text-center mb-8">
+        <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
+        
+        <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+          Meet Your Culinary Copilot
+        </h1>
+        
+        <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
+          Discover bulk food products, explore specialty items, and get personalized recommendations for your business
+        </p>
+      </div>
 
-            <div className="w-full">
-              <h3 className="mb-4 text-sm font-medium text-muted-foreground text-center">
-                Try asking me:
-              </h3>
-              <div className="grid gap-2 sm:grid-cols-2">
-                {exampleMessages.map((message, index) => {
-                  const Icon = message.icon
-                  return (
-                    <Button
-                      key={index}
-                      variant="outline"
-                      className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50 min-w-0"
-                      onClick={async () => {
-                        submitMessage(message.message)
-                      }}
-                    >
-                      <Icon size={20} className="mr-3 text-primary shrink-0" />
-                      <span className="text-sm truncate">{message.heading}</span>
-                    </Button>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
+      <div className="w-full">
+        <h3 className="mb-4 text-sm font-medium text-muted-foreground text-center">
+          Try asking me:
+        </h3>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {exampleMessages.map((message, index) => {
+            const Icon = message.icon
+            return (
+              <Button
+                key={index}
+                variant="outline"
+                className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50 min-w-0"
+                onClick={async () => {
+                  submitMessage(message.message)
+                }}
+              >
+                <Icon size={20} className="mr-3 text-primary shrink-0" />
+                <span className="text-sm truncate">{message.heading}</span>
+              </Button>
+            )
+          })}
+        </div>
       </div>
     </div>
   )

@@ -38,30 +38,28 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 h-full flex flex-col">
-        {/* Content area that transitions smoothly */}
-        <div className={cn(
-          "transition-all duration-700 ease-out flex flex-col",
-          hasMessages ? "flex-1" : "h-full items-center justify-center"
-        )}>
+      <div className="relative z-10 h-full flex items-center justify-center px-4">
+        <div className="w-full max-w-3xl mx-auto">
           <div className={cn(
-            "w-full px-4 transition-all duration-700 ease-out",
-            hasMessages ? "pt-20 pb-32 overflow-y-auto flex-1" : "max-w-3xl"
+            "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl transition-all duration-[1500ms] ease-in-out relative overflow-hidden",
+            hasMessages 
+              ? "min-h-[600px] max-h-[calc(100vh-200px)]" 
+              : "h-auto"
           )}>
+            {/* Content wrapper with fade transition */}
             <div className={cn(
-              "mx-auto transition-all duration-700 ease-out transform",
-              hasMessages ? "max-w-3xl" : "w-full scale-100"
+              "transition-all duration-[1500ms] ease-in-out",
+              hasMessages ? "opacity-0 scale-95" : "opacity-100 scale-100"
             )}>
-              {hasMessages ? (
-                <div className="backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl p-4 md:p-6 animate-in fade-in-0 slide-in-from-bottom-4 duration-700">
-                  {children}
-                </div>
-              ) : (
-                <div className="animate-in fade-in-0 zoom-in-95 duration-500">
-                  {children}
-                </div>
-              )}
+              {!hasMessages && children}
             </div>
+            
+            {/* Chat content that fades in */}
+            {hasMessages && (
+              <div className="animate-in fade-in-0 duration-[1500ms] delay-500 p-4 md:p-6 h-full overflow-y-auto">
+                {children}
+              </div>
+            )}
           </div>
         </div>
       </div>
