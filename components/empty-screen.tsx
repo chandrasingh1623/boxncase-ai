@@ -36,7 +36,7 @@ export function EmptyScreen({
   className?: string
 }) {
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative p-8 md:p-12 ${className}`}>
       {/* Powered by BNC */}
       <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground">
         <span>Powered by</span>

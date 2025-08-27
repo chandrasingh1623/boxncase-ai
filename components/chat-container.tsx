@@ -40,26 +40,36 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       {/* Main Content */}
       <div className="relative z-10 h-full flex items-center justify-center px-4">
         <div className="w-full max-w-3xl mx-auto">
-          <div className={cn(
-            "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl transition-all duration-[1500ms] ease-in-out relative overflow-hidden",
-            hasMessages 
-              ? "min-h-[600px] max-h-[calc(100vh-200px)]" 
-              : "h-auto"
-          )}>
-            {/* Content wrapper with fade transition */}
+          {/* Outer container that maintains position */}
+          <div className="relative">
+            {/* Background container with smooth height transition */}
             <div className={cn(
-              "transition-all duration-[1500ms] ease-in-out",
-              hasMessages ? "opacity-0 scale-95" : "opacity-100 scale-100"
+              "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl overflow-hidden",
+              "transition-all duration-[2500ms] ease-out",
+              hasMessages 
+                ? "h-[calc(100vh-200px)] max-h-[700px]" 
+                : "h-auto"
             )}>
-              {!hasMessages && children}
-            </div>
-            
-            {/* Chat content that fades in */}
-            {hasMessages && (
-              <div className="animate-in fade-in-0 duration-[1500ms] delay-500 p-4 md:p-6 h-full overflow-y-auto">
-                {children}
+              {/* Empty state content with fade out */}
+              <div className={cn(
+                "transition-opacity duration-[2000ms] ease-out absolute inset-0",
+                hasMessages ? "opacity-0 pointer-events-none" : "opacity-100"
+              )}>
+                {!hasMessages && children}
               </div>
-            )}
+              
+              {/* Chat content with fade in */}
+              <div className={cn(
+                "transition-opacity duration-[2000ms] ease-out delay-1000 absolute inset-0",
+                hasMessages ? "opacity-100" : "opacity-0 pointer-events-none"
+              )}>
+                {hasMessages && (
+                  <div className="p-4 md:p-6 h-full overflow-y-auto">
+                    {children}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
