@@ -5,7 +5,8 @@ import { retrieveTool } from '../tools/retrieve'
 import { createSearchTool } from '../tools/search'
 import { createVideoSearchTool } from '../tools/video-search'
 import { getModel } from '../utils/registry'
-import { BOXNCASE_SYSTEM_PROMPT, BOXNCASE_SEARCH_PROMPT } from './boxncase-system-prompt'
+
+import { BOXNCASE_SEARCH_PROMPT,BOXNCASE_SYSTEM_PROMPT } from './boxncase-system-prompt'
 
 const SYSTEM_PROMPT = BOXNCASE_SYSTEM_PROMPT + '\n\n' + BOXNCASE_SEARCH_PROMPT
 

@@ -1,6 +1,7 @@
 import { CoreMessage, smoothStream, streamText } from 'ai'
 
 import { getModel } from '../utils/registry'
+
 import { BOXNCASE_SYSTEM_PROMPT } from './boxncase-system-prompt'
 
 const BASE_SYSTEM_PROMPT = BOXNCASE_SYSTEM_PROMPT

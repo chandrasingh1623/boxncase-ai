@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
-import { ChefHat, Package, ShoppingCart, TrendingUp, Users, Coffee, Pizza, Salad, Cookie, Apple, Sandwich, IceCream } from 'lucide-react'
+import { Apple, ChefHat, Coffee, Cookie, IceCream,Package, Pizza, Salad, Sandwich, ShoppingCart, TrendingUp, Users } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Waves } from '@/components/ui/waves'

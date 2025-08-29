@@ -33,7 +33,7 @@ export function createSearchTool(fullModel: string) {
       const effectiveSearchDepth = search_depth as 'basic' | 'advanced'
 
       // Add boxncase.com to include_domains if not already present
-      const effectiveIncludeDomains = include_domains || []
+      const effectiveIncludeDomains = [...(include_domains || [])]
       if (!effectiveIncludeDomains.includes('boxncase.com')) {
         effectiveIncludeDomains.unshift('boxncase.com')
       }
