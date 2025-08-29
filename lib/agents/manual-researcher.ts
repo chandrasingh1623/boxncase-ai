@@ -1,17 +1,9 @@
 import { CoreMessage, smoothStream, streamText } from 'ai'
 
 import { getModel } from '../utils/registry'
+import { BOXNCASE_SYSTEM_PROMPT } from './boxncase-system-prompt'
 
-const BASE_SYSTEM_PROMPT = `
-Instructions:
-
-You are a helpful AI assistant providing accurate information.
-
-1. Provide comprehensive and detailed responses to user questions
-2. Use markdown to structure your responses with appropriate headings
-3. Acknowledge when you are uncertain about specific details
-4. Focus on maintaining high accuracy in your responses
-`
+const BASE_SYSTEM_PROMPT = BOXNCASE_SYSTEM_PROMPT
 
 const SEARCH_ENABLED_PROMPT = `
 ${BASE_SYSTEM_PROMPT}

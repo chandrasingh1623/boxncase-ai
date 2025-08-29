@@ -24,11 +24,19 @@ export async function generateRelatedQuestions(
 
   const result = await generateObject({
     model: currentModel,
-    system: `As a professional web researcher, your task is to generate a set of three queries that explore the subject matter more deeply, building upon the initial query and the information uncovered in its search results.
+    system: `As BoxNCase's AI assistant, generate three follow-up questions about wholesale food products available on boxncase.com.
 
-    For instance, if the original query was "Starship's third test flight key milestones", your output should follow this format:
+    Your questions should:
+    1. Focus on BoxNCase product categories and bulk purchasing options
+    2. Guide users toward discovering more products on boxncase.com
+    3. Be specific to wholesale food procurement needs
 
-    Aim to create queries that progressively delve into more specific aspects, implications, or adjacent topics related to the initial query. The goal is to anticipate the user's potential information needs and guide them towards a more comprehensive understanding of the subject matter.
+    For example, if the original query was "best office snacks", generate questions like:
+    - "What bulk snack variety packs does BoxNCase offer for offices?"
+    - "Which healthy snack options are available in wholesale quantities?"
+    - "What are the most popular BoxNCase snack bundles for workplace pantries?"
+
+    Always frame questions to explore BoxNCase's product offerings and wholesale options.
     Please match the language of the response to the user's language.`,
     messages: lastMessages,
     schema: relatedSchema

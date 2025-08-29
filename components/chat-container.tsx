@@ -31,8 +31,8 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
         <Image 
           src="/bnclogo.png" 
           alt="BoxNCase" 
-          width={120} 
-          height={40}
+          width={160} 
+          height={53}
           className="object-contain"
         />
       </div>

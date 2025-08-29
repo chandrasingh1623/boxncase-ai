@@ -32,8 +32,14 @@ export function createSearchTool(fullModel: string) {
       )
       const effectiveSearchDepth = search_depth as 'basic' | 'advanced'
 
+      // Add boxncase.com to include_domains if not already present
+      const effectiveIncludeDomains = include_domains || []
+      if (!effectiveIncludeDomains.includes('boxncase.com')) {
+        effectiveIncludeDomains.unshift('boxncase.com')
+      }
+
       // Use the original query as is - any provider-specific handling will be done in the provider
-      const filledQuery = query
+      const filledQuery = query + ' site:boxncase.com OR ' + query
       let searchResult: SearchResults
       const searchAPI =
         (process.env.SEARCH_API as SearchProviderType) || DEFAULT_PROVIDER
@@ -63,7 +69,7 @@ export function createSearchTool(fullModel: string) {
               query: filledQuery,
               maxResults: effectiveMaxResults,
               searchDepth: effectiveSearchDepthForAPI,
-              includeDomains: include_domains,
+              includeDomains: effectiveIncludeDomains,
               excludeDomains: exclude_domains
             })
           })
