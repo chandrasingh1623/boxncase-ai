@@ -79,24 +79,27 @@ export function EmptyScreen({
   className?: string
 }) {
   const [currentIndex, setCurrentIndex] = useState(0)
-  const [displayMessages, setDisplayMessages] = useState(() => {
-    return allExampleMessages.slice(0, 4)
-  })
-  const [key, setKey] = useState(0)
+  const [isAnimating, setIsAnimating] = useState(false)
+
+  const getCurrentMessages = () => {
+    const messages = []
+    for (let i = 0; i < 4; i++) {
+      messages.push(allExampleMessages[(currentIndex + i) % allExampleMessages.length])
+    }
+    return messages
+  }
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentIndex((prev) => {
-        const newIndex = (prev + 4) % allExampleMessages.length
-        const newMessages = []
-        for (let i = 0; i < 4; i++) {
-          newMessages.push(allExampleMessages[(newIndex + i) % allExampleMessages.length])
-        }
-        setDisplayMessages(newMessages)
-        setKey(k => k + 1) // Force re-render with new key
-        return newIndex
-      })
-    }, 4000) // Rotate every 4 seconds
+      setIsAnimating(true)
+      
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 4) % allExampleMessages.length)
+        setTimeout(() => {
+          setIsAnimating(false)
+        }, 50)
+      }, 300)
+    }, 5000) // Rotate every 5 seconds
 
     return () => clearInterval(interval)
   }, [])
@@ -131,28 +134,29 @@ export function EmptyScreen({
         <h3 className="mb-4 text-sm font-medium text-muted-foreground text-center">
           Try asking me:
         </h3>
-        <div className="relative overflow-hidden h-[220px] sm:h-[110px]">
-          <div 
-            key={key}
-            className="grid gap-2 sm:grid-cols-2 animate-slide-in"
-          >
-            {displayMessages.map((message, index) => {
-              const Icon = message.icon
-              return (
-                <Button
-                  key={index}
-                  variant="outline"
-                  className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50 min-w-0 w-full"
-                  onClick={async () => {
-                    submitMessage(message.message)
-                  }}
+        <div className="grid gap-2 sm:grid-cols-2">
+          {getCurrentMessages().map((message, index) => {
+            const Icon = message.icon
+            return (
+              <Button
+                key={index}
+                variant="outline"
+                className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+                onClick={async () => {
+                  submitMessage(message.message)
+                }}
+              >
+                <Icon size={20} className="mr-3 text-primary shrink-0 z-10" />
+                <span 
+                  className={`text-sm truncate transition-all duration-300 ${
+                    isAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
+                  }`}
                 >
-                  <Icon size={20} className="mr-3 text-primary shrink-0" />
-                  <span className="text-sm truncate">{message.heading}</span>
-                </Button>
-              )
-            })}
-          </div>
+                  {message.heading}
+                </span>
+              </Button>
+            )
+          })}
         </div>
       </div>
     </div>
