@@ -146,14 +146,16 @@ export function EmptyScreen({
                   submitMessage(message.message)
                 }}
               >
-                <Icon size={20} className="mr-3 text-primary shrink-0 z-10" />
-                <span 
-                  className={`text-sm truncate transition-all duration-300 ${
+                <div 
+                  className={`flex items-center w-full transition-all duration-300 ${
                     isAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
                   }`}
                 >
-                  {message.heading}
-                </span>
+                  <Icon size={20} className="mr-3 text-primary shrink-0" />
+                  <span className="text-sm truncate">
+                    {message.heading}
+                  </span>
+                </div>
               </Button>
             )
           })}
