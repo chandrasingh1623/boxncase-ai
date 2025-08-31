@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
-import { Apple, ChefHat, Coffee, Cookie, IceCream,Package, Pizza, Salad, Sandwich, ShoppingCart, TrendingUp, Users } from 'lucide-react'
+import { Apple, Coffee, Cookie, IceCream, Package, Pizza, Salad, Sandwich, ShoppingCart, TrendingUp, Users } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Waves } from '@/components/ui/waves'
@@ -119,8 +119,6 @@ export function EmptyScreen({
       </div>
       
       <div className="text-center mb-8">
-        <ChefHat className="w-16 h-16 mx-auto mb-6 text-primary" />
-        
         <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
           Meet Your Culinary Copilot
         </h1>
