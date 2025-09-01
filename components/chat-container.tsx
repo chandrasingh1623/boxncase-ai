@@ -47,10 +47,24 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
               hasMessages && "container-grow"
             )}
             style={{
-              height: hasMessages ? undefined : '500px',
+              height: hasMessages ? undefined : '450px',
               maxHeight: 'calc(100vh - 200px)'
             }}
           >
+            {/* Powered by BNC - inside container */}
+            {!hasMessages && (
+              <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground z-10">
+                <span>Powered by</span>
+                <Image 
+                  src="/bnctriangle.png" 
+                  alt="BNC" 
+                  width={20} 
+                  height={20}
+                  className="object-contain"
+                />
+              </div>
+            )}
+            
             {/* Empty state content */}
             <div className={cn(
               "h-full flex items-center justify-center",

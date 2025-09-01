@@ -105,20 +105,8 @@ export function EmptyScreen({
   }, [])
 
   return (
-    <div className={`relative p-8 md:p-12 ${className}`}>
-      {/* Powered by BNC */}
-      <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground">
-        <span>Powered by</span>
-        <Image 
-          src="/bnctriangle.png" 
-          alt="BNC" 
-          width={20} 
-          height={20}
-          className="object-contain"
-        />
-      </div>
-      
-      <div className="text-center mb-8">
+    <div className={`relative p-6 md:p-8 ${className}`}>
+      <div className="text-center mb-6">
         <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
           Meet Your Culinary Copilot
         </h1>
