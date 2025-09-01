@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
 import { cn } from '@/lib/utils'
@@ -12,6 +13,19 @@ interface ChatContainerProps {
 }
 
 export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
+  const [previousHasMessages, setPreviousHasMessages] = useState(hasMessages)
+  const [isTransitioning, setIsTransitioning] = useState(false)
+
+  useEffect(() => {
+    if (previousHasMessages && !hasMessages) {
+      // Transitioning from messages to no messages
+      setIsTransitioning(true)
+      setTimeout(() => {
+        setIsTransitioning(false)
+      }, 2000) // Match animation duration
+    }
+    setPreviousHasMessages(hasMessages)
+  }, [hasMessages, previousHasMessages])
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Waves Background */}
@@ -44,16 +58,20 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
           <div 
             className={cn(
               "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative overflow-hidden",
-              hasMessages && "container-grow"
+              hasMessages && !isTransitioning && "container-grow",
+              isTransitioning && "container-shrink"
             )}
             style={{
-              height: hasMessages ? undefined : '450px',
+              height: hasMessages && !isTransitioning ? undefined : '450px',
               maxHeight: 'calc(100vh - 200px)'
             }}
           >
             {/* Powered by BNC - inside container */}
-            {!hasMessages && (
-              <div className="absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground z-10">
+            {(!hasMessages || isTransitioning) && (
+              <div className={cn(
+                "absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground z-10",
+                isTransitioning && "animate-in fade-in-0 duration-1000 delay-1000"
+              )}>
                 <span>Powered by</span>
                 <Image 
                   src="/bnctriangle.png" 
@@ -68,14 +86,24 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
             {/* Empty state content */}
             <div className={cn(
               "h-full flex items-center justify-center",
-              hasMessages && "content-fade-out"
+              hasMessages && !isTransitioning && "content-fade-out",
+              isTransitioning && "content-fade-in"
             )}>
-              {!hasMessages && children}
+              {(!hasMessages || isTransitioning) && children}
             </div>
             
             {/* Chat content that appears after animation */}
-            {hasMessages && (
+            {hasMessages && !isTransitioning && (
               <div className="absolute inset-0 animate-in fade-in-0 duration-[1500ms] delay-1000">
+                <div className="p-4 md:p-6 h-full overflow-y-auto">
+                  {children}
+                </div>
+              </div>
+            )}
+            
+            {/* Chat content fading out during transition */}
+            {hasMessages && isTransitioning && (
+              <div className="absolute inset-0 animate-out fade-out-0 duration-1000">
                 <div className="p-4 md:p-6 h-full overflow-y-auto">
                   {children}
                 </div>

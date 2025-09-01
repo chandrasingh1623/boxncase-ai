@@ -105,7 +105,7 @@ export function EmptyScreen({
   }, [])
 
   return (
-    <div className={`relative p-6 md:p-8 ${className}`}>
+    <div className={`relative px-6 pt-4 pb-6 md:px-8 md:pt-6 md:pb-8 ${className}`}>
       <div className="text-center mb-6">
         <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
           Meet Your Culinary Copilot
