@@ -67,9 +67,18 @@ export function ChatPanel({
   }
 
   const handleNewChat = () => {
-    setMessages([])
-    closeArtifact()
-    router.push('/')
+    // Start fade out animation
+    const chatContainer = document.querySelector('.h-full.overflow-y-auto')
+    if (chatContainer) {
+      chatContainer.classList.add('animate-out', 'fade-out-0', 'slide-out-to-top-4', 'duration-700')
+    }
+    
+    // Clear messages after animation
+    setTimeout(() => {
+      setMessages([])
+      closeArtifact()
+      router.push('/')
+    }, 700)
   }
 
   const isToolInvocationInProgress = () => {

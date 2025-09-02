@@ -15,14 +15,27 @@ interface ChatContainerProps {
 export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
   const [previousHasMessages, setPreviousHasMessages] = useState(hasMessages)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const [showMessages, setShowMessages] = useState(hasMessages)
 
   useEffect(() => {
     if (previousHasMessages && !hasMessages) {
       // Transitioning from messages to no messages
       setIsTransitioning(true)
+      // Keep showing messages during fade out
+      setShowMessages(true)
+      
+      // Hide messages after fade completes
+      setTimeout(() => {
+        setShowMessages(false)
+      }, 1000)
+      
+      // End transition after full animation
       setTimeout(() => {
         setIsTransitioning(false)
-      }, 2000) // Match animation duration
+      }, 2000)
+    } else if (!previousHasMessages && hasMessages) {
+      // Show messages immediately when they appear
+      setShowMessages(true)
     }
     setPreviousHasMessages(hasMessages)
   }, [hasMessages, previousHasMessages])
@@ -92,18 +105,13 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
               {(!hasMessages || isTransitioning) && children}
             </div>
             
-            {/* Chat content that appears after animation */}
-            {hasMessages && !isTransitioning && (
-              <div className="absolute inset-0 animate-in fade-in-0 duration-[1500ms] delay-1000">
-                <div className="p-4 md:p-6 h-full overflow-y-auto">
-                  {children}
-                </div>
-              </div>
-            )}
-            
-            {/* Chat content fading out during transition */}
-            {hasMessages && isTransitioning && (
-              <div className="absolute inset-0 animate-out fade-out-0 duration-1000">
+            {/* Chat content */}
+            {showMessages && (
+              <div className={cn(
+                "absolute inset-0",
+                hasMessages && !isTransitioning && "animate-in fade-in-0 duration-[1500ms] delay-1000",
+                isTransitioning && "animate-out fade-out-0 slide-out-to-top-4 duration-1000"
+              )}>
                 <div className="p-4 md:p-6 h-full overflow-y-auto">
                   {children}
                 </div>
