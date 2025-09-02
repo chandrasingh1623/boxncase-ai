@@ -75,7 +75,7 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
               isTransitioning && "container-shrink"
             )}
             style={{
-              height: hasMessages && !isTransitioning ? undefined : '480px',
+              height: hasMessages && !isTransitioning ? undefined : '500px',
               maxHeight: 'calc(100vh - 200px)',
               overflow: 'hidden'
             }}

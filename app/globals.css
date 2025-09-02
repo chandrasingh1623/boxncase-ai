@@ -117,7 +117,7 @@
 /* Custom animations for smooth container growth */
 @keyframes growHeight {
   from {
-    height: 480px;
+    height: 500px;
   }
   to {
     height: 650px;
@@ -129,7 +129,7 @@
     height: 650px;
   }
   to {
-    height: 480px;
+    height: 500px;
   }
 }
 
