@@ -70,13 +70,14 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
           {/* Background container with animation */}
           <div 
             className={cn(
-              "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative overflow-hidden",
+              "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative",
               hasMessages && !isTransitioning && "container-grow",
               isTransitioning && "container-shrink"
             )}
             style={{
-              height: hasMessages && !isTransitioning ? undefined : '450px',
-              maxHeight: 'calc(100vh - 200px)'
+              height: hasMessages && !isTransitioning ? undefined : '480px',
+              maxHeight: 'calc(100vh - 200px)',
+              overflow: 'hidden'
             }}
           >
             {/* Powered by BNC - inside container */}
