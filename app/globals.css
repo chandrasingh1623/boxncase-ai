@@ -168,7 +168,7 @@
 }
 
 .content-fade-in {
-  animation: fadeInContent 1.5s ease-in-out forwards;
+  animation: fadeInContent 0.5s ease-in-out forwards;
 }
 
 /* Sliding animation for rotating prompts */

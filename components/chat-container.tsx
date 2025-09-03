@@ -16,6 +16,7 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
   const [previousHasMessages, setPreviousHasMessages] = useState(hasMessages)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [showMessages, setShowMessages] = useState(hasMessages)
+  const [showEmptyState, setShowEmptyState] = useState(!hasMessages)
 
   useEffect(() => {
     if (previousHasMessages && !hasMessages) {
@@ -23,11 +24,18 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       setIsTransitioning(true)
       // Keep showing messages during fade out
       setShowMessages(true)
+      // Hide empty state initially during transition
+      setShowEmptyState(false)
       
       // Hide messages after fade completes
       setTimeout(() => {
         setShowMessages(false)
       }, 1000)
+      
+      // Show empty state after shrink animation is mostly complete
+      setTimeout(() => {
+        setShowEmptyState(true)
+      }, 1500)
       
       // End transition after full animation
       setTimeout(() => {
@@ -36,6 +44,10 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
     } else if (!previousHasMessages && hasMessages) {
       // Show messages immediately when they appear
       setShowMessages(true)
+      setShowEmptyState(false)
+    } else if (!previousHasMessages && !hasMessages) {
+      // Initial state - show empty state
+      setShowEmptyState(true)
     }
     setPreviousHasMessages(hasMessages)
   }, [hasMessages, previousHasMessages])
@@ -98,13 +110,14 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
             )}
             
             {/* Empty state content */}
-            <div className={cn(
-              "h-full flex items-center justify-center",
-              hasMessages && !isTransitioning && "content-fade-out",
-              isTransitioning && "content-fade-in"
-            )}>
-              {(!hasMessages || isTransitioning) && children}
-            </div>
+            {showEmptyState && (
+              <div className={cn(
+                "h-full flex items-center justify-center",
+                isTransitioning && "content-fade-in"
+              )}>
+                {children}
+              </div>
+            )}
             
             {/* Chat content */}
             {showMessages && (
