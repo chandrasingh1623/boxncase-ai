@@ -24,12 +24,13 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       setIsTransitioning(true)
       // Keep showing messages during fade out
       setShowMessages(true)
-      // Show empty state immediately but it will be invisible due to CSS
-      setShowEmptyState(true)
+      // Hide empty state during transition
+      setShowEmptyState(false)
       
-      // Hide messages after fade completes
+      // Hide messages and show empty state after fade completes
       setTimeout(() => {
         setShowMessages(false)
+        setShowEmptyState(true)
       }, 1000)
       
       // End transition after full animation (2s shrink + 0.6s fade)
@@ -105,7 +106,7 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
             )}
             
             {/* Empty state content */}
-            {showEmptyState && (
+            {showEmptyState && !showMessages && (
               <div className={cn(
                 "h-full flex items-center justify-center",
                 isTransitioning && "empty-state-fade-in"
