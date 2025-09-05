@@ -121,7 +121,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false }: Ch
             {/* Empty state content */}
             {showEmptyState && !showMessages && (
               <div className={cn(
-                "h-full flex items-center justify-center",
+                "h-full w-full flex items-center justify-center relative",
                 isTransitioning && "empty-state-fade-in"
               )}>
                 {children}
