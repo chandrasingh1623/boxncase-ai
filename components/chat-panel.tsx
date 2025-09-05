@@ -32,6 +32,7 @@ interface ChatPanelProps {
   showScrollToBottomButton: boolean
   /** Reference to the scroll container */
   scrollContainerRef: React.RefObject<HTMLDivElement>
+  setIsResetting?: (value: boolean) => void
 }
 
 export function ChatPanel({
@@ -46,7 +47,8 @@ export function ChatPanel({
   append,
   models,
   showScrollToBottomButton,
-  scrollContainerRef
+  scrollContainerRef,
+  setIsResetting
 }: ChatPanelProps) {
   const [showEmptyScreen, setShowEmptyScreen] = useState(false)
   const router = useRouter()
@@ -67,6 +69,11 @@ export function ChatPanel({
   }
 
   const handleNewChat = () => {
+    // Start the reset transition
+    if (setIsResetting) {
+      setIsResetting(true)
+    }
+    
     // Start fade out animation
     const chatContainer = document.querySelector('.h-full.overflow-y-auto')
     if (chatContainer) {
@@ -78,6 +85,13 @@ export function ChatPanel({
       setMessages([])
       closeArtifact()
       router.push('/')
+      
+      // End reset transition after container finishes shrinking and content fades in
+      if (setIsResetting) {
+        setTimeout(() => {
+          setIsResetting(false)
+        }, 2600)
+      }
     }, 700)
   }
 

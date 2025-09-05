@@ -36,6 +36,7 @@ export function Chat({
 }) {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const [isAtBottom, setIsAtBottom] = useState(true)
+  const [isResetting, setIsResetting] = useState(false)
 
   const {
     messages,
@@ -209,8 +210,8 @@ export function Chat({
 
   return (
     <div className="relative flex h-full min-w-0 flex-1">
-      <ChatContainer hasMessages={messages.length > 0}>
-        {messages.length === 0 ? (
+      <ChatContainer hasMessages={messages.length > 0} isResetting={isResetting}>
+        {messages.length === 0 && !isResetting ? (
           <EmptyScreen
             submitMessage={(message: string) => {
               append({
@@ -221,17 +222,29 @@ export function Chat({
           />
         ) : (
           <div ref={scrollContainerRef} onScroll={handleScroll} className="h-full">
-            <ChatMessages
-              sections={sections}
-              data={data}
-              onQuerySelect={onQuerySelect}
-              isLoading={isLoading}
-              chatId={id}
-              addToolResult={addToolResult}
-              scrollContainerRef={scrollContainerRef}
-              onUpdateMessage={handleUpdateAndReloadMessage}
-              reload={handleReloadFrom}
-            />
+            {messages.length > 0 && (
+              <ChatMessages
+                sections={sections}
+                data={data}
+                onQuerySelect={onQuerySelect}
+                isLoading={isLoading}
+                chatId={id}
+                addToolResult={addToolResult}
+                scrollContainerRef={scrollContainerRef}
+                onUpdateMessage={handleUpdateAndReloadMessage}
+                reload={handleReloadFrom}
+              />
+            )}
+            {isResetting && messages.length === 0 && (
+              <EmptyScreen
+                submitMessage={(message: string) => {
+                  append({
+                    role: 'user',
+                    content: message
+                  })
+                }}
+              />
+            )}
           </div>
         )}
       </ChatContainer>
@@ -248,6 +261,7 @@ export function Chat({
         models={models}
         showScrollToBottomButton={!isAtBottom}
         scrollContainerRef={scrollContainerRef}
+        setIsResetting={setIsResetting}
       />
     </div>
   )

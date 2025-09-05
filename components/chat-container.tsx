@@ -10,24 +10,23 @@ import { Waves } from '@/components/ui/waves'
 interface ChatContainerProps {
   children: React.ReactNode
   hasMessages: boolean
+  isResetting?: boolean
 }
 
-export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
+export function ChatContainer({ children, hasMessages, isResetting = false }: ChatContainerProps) {
   const [previousHasMessages, setPreviousHasMessages] = useState(hasMessages)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [showMessages, setShowMessages] = useState(hasMessages)
   const [showEmptyState, setShowEmptyState] = useState(!hasMessages)
 
   useEffect(() => {
-    if (previousHasMessages && !hasMessages) {
-      // Transitioning from messages to no messages
+    if (isResetting) {
+      // When resetting starts, begin transition
       setIsTransitioning(true)
-      // Keep showing messages during fade out
       setShowMessages(true)
-      // Hide empty state during transition
       setShowEmptyState(false)
       
-      // Hide messages and show empty state after fade completes
+      // Hide messages after fade completes
       setTimeout(() => {
         setShowMessages(false)
         setShowEmptyState(true)
@@ -37,16 +36,30 @@ export function ChatContainer({ children, hasMessages }: ChatContainerProps) {
       setTimeout(() => {
         setIsTransitioning(false)
       }, 2600)
+    } else if (previousHasMessages && !hasMessages && !isResetting) {
+      // Normal transition when messages are cleared (not from reset button)
+      setIsTransitioning(true)
+      setShowMessages(true)
+      setShowEmptyState(false)
+      
+      setTimeout(() => {
+        setShowMessages(false)
+        setShowEmptyState(true)
+      }, 1000)
+      
+      setTimeout(() => {
+        setIsTransitioning(false)
+      }, 2600)
     } else if (!previousHasMessages && hasMessages) {
       // Show messages immediately when they appear
       setShowMessages(true)
       setShowEmptyState(false)
-    } else if (!previousHasMessages && !hasMessages) {
+    } else if (!previousHasMessages && !hasMessages && !isResetting) {
       // Initial state - show empty state
       setShowEmptyState(true)
     }
     setPreviousHasMessages(hasMessages)
-  }, [hasMessages, previousHasMessages])
+  }, [hasMessages, previousHasMessages, isResetting])
   return (
     <div className="absolute inset-0 overflow-hidden">
       {/* Waves Background */}
