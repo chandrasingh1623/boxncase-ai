@@ -173,9 +173,8 @@
 
 /* Delayed fade-in for empty state after shrink */
 .empty-state-fade-in {
-  opacity: 0;
-  animation: fadeInEmptyState 0.8s ease-in-out forwards;
-  animation-delay: 1.8s; /* Start slightly before shrink completes */
+  animation: fadeInEmptyState 0.8s ease-in-out both;
+  animation-delay: 1s; /* Start 1s after empty state shows */
 }
 
 @keyframes fadeInEmptyState {
