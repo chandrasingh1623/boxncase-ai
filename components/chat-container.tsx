@@ -18,6 +18,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false }: Ch
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [showMessages, setShowMessages] = useState(hasMessages)
   const [showEmptyState, setShowEmptyState] = useState(!hasMessages)
+  const [isFadingOut, setIsFadingOut] = useState(false)
 
   useEffect(() => {
     if (isResetting) {
@@ -29,8 +30,12 @@ export function ChatContainer({ children, hasMessages, isResetting = false }: Ch
       // Hide messages after fade completes
       setTimeout(() => {
         setShowMessages(false)
-        setShowEmptyState(true)
       }, 1000)
+      
+      // Show empty state near end of shrink animation
+      setTimeout(() => {
+        setShowEmptyState(true)
+      }, 1900)
       
       // End transition after full animation (2s shrink + 0.6s fade)
       setTimeout(() => {
@@ -44,16 +49,25 @@ export function ChatContainer({ children, hasMessages, isResetting = false }: Ch
       
       setTimeout(() => {
         setShowMessages(false)
-        setShowEmptyState(true)
       }, 1000)
+      
+      setTimeout(() => {
+        setShowEmptyState(true)
+      }, 1900)
       
       setTimeout(() => {
         setIsTransitioning(false)
       }, 2600)
     } else if (!previousHasMessages && hasMessages) {
-      // Show messages immediately when they appear
-      setShowMessages(true)
-      setShowEmptyState(false)
+      // Fade out empty state when messages appear
+      setIsFadingOut(true)
+      
+      // Hide empty state after fade out
+      setTimeout(() => {
+        setShowEmptyState(false)
+        setIsFadingOut(false)
+        setShowMessages(true)
+      }, 400)
     } else if (!previousHasMessages && !hasMessages && !isResetting) {
       // Initial state - show empty state
       setShowEmptyState(true)
@@ -102,10 +116,11 @@ export function ChatContainer({ children, hasMessages, isResetting = false }: Ch
             }}
           >
             {/* Powered by BNC - inside container */}
-            {(!hasMessages || isTransitioning) && (
+            {showEmptyState && (
               <div className={cn(
                 "absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground z-10",
-                isTransitioning && "animate-in fade-in-0 duration-1000 delay-1000"
+                isTransitioning && "empty-state-fade-in",
+                isFadingOut && "empty-state-fade-out"
               )}>
                 <span>Powered by</span>
                 <Image 
@@ -119,13 +134,13 @@ export function ChatContainer({ children, hasMessages, isResetting = false }: Ch
             )}
             
             {/* Empty state content */}
-            {showEmptyState && !showMessages && (
+            {showEmptyState && (
               <div 
                 className={cn(
                   "h-full w-full flex items-center justify-center relative",
-                  isTransitioning && "empty-state-fade-in"
+                  isTransitioning && "empty-state-fade-in",
+                  isFadingOut && "empty-state-fade-out"
                 )}
-                style={isTransitioning ? {} : undefined}
               >
                 {children}
               </div>
