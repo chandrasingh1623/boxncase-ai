@@ -173,18 +173,18 @@ export function EmptyScreen({
               <Button
                 key={index}
                 variant="outline"
-                className="h-auto p-4 justify-center text-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+                className="h-auto p-4 justify-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
                 onClick={async () => {
                   submitMessage(message.message)
                 }}
               >
                 <div 
-                  className={`flex items-center justify-center w-full transition-all duration-300 ${
+                  className={`flex items-center justify-start max-w-xs mx-auto transition-all duration-300 ${
                     isAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
                   }`}
                 >
                   <Icon size={20} className="mr-2 text-muted-foreground shrink-0" />
-                  <span className="text-sm text-muted-foreground">
+                  <span className="text-sm text-muted-foreground text-left">
                     {message.heading}
                   </span>
                 </div>
@@ -197,18 +197,18 @@ export function EmptyScreen({
         <div className="grid gap-2 sm:grid-cols-2 mt-2">
           <Button
             variant="outline"
-            className="h-auto p-4 justify-center text-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+            className="h-auto p-4 justify-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
             onClick={async () => {
               submitMessage(rotatingMessagesButton1[rotatingIndex1].message)
             }}
           >
             <div 
-              className={`flex items-center justify-center w-full transition-all duration-300 ${
+              className={`flex items-center justify-start max-w-xs mx-auto transition-all duration-300 ${
                 isRotatingAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
               }`}
             >
               <Store size={20} className="mr-2 text-muted-foreground shrink-0" />
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-muted-foreground text-left">
                 {rotatingMessagesButton1[rotatingIndex1].heading}
               </span>
             </div>
@@ -216,18 +216,18 @@ export function EmptyScreen({
           
           <Button
             variant="outline"
-            className="h-auto p-4 justify-center text-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+            className="h-auto p-4 justify-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
             onClick={async () => {
               submitMessage(rotatingMessagesButton2[rotatingIndex2].message)
             }}
           >
             <div 
-              className={`flex items-center justify-center w-full transition-all duration-300 ${
+              className={`flex items-center justify-start max-w-xs mx-auto transition-all duration-300 ${
                 isRotatingAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
               }`}
             >
               <Zap size={20} className="mr-2 text-muted-foreground shrink-0" />
-              <span className="text-sm text-muted-foreground">
+              <span className="text-sm text-muted-foreground text-left">
                 {rotatingMessagesButton2[rotatingIndex2].heading}
               </span>
             </div>
