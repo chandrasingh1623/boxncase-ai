@@ -137,8 +137,8 @@ export function EmptyScreen({
                     isAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
                   }`}
                 >
-                  <Icon size={20} className="mr-3 text-primary shrink-0" />
-                  <span className="text-sm truncate">
+                  <Icon size={20} className="mr-3 text-muted-foreground shrink-0" />
+                  <span className="text-sm text-muted-foreground truncate">
                     {message.heading}
                   </span>
                 </div>
