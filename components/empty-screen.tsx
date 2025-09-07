@@ -10,62 +10,62 @@ import { Waves } from '@/components/ui/waves'
 
 const allExampleMessages = [
   {
-    heading: 'Best office snacks',
+    heading: 'Best selling office snacks',
     message: 'Show me best-selling snacks for offices.',
     icon: Package
   },
   {
-    heading: 'Mediterranean items',
+    heading: 'Trending Mediterranean items this month',
     message: 'Popular Mediterranean items this month?',
     icon: TrendingUp
   },
   {
-    heading: 'New specialty cheeses',
+    heading: 'New arrivals in specialty cheeses',
     message: 'New arrivals in specialty cheeses.',
     icon: ShoppingCart
   },
   {
-    heading: 'Bulk snacks for camps',
+    heading: 'Bulk snacks for summer camps',
     message: 'Kid-friendly bulk snacks for camps.',
     icon: Users
   },
   {
-    heading: 'Coffee & beverages',
+    heading: 'Premium coffee brands in bulk',
     message: 'What coffee brands do you carry in bulk?',
     icon: Coffee
   },
   {
-    heading: 'Pizza supplies',
+    heading: 'Wholesale pizza ingredients and supplies',
     message: 'Show me wholesale pizza ingredients and supplies.',
     icon: Pizza
   },
   {
-    heading: 'Fresh salad greens',
+    heading: 'Fresh salad greens bulk deals',
     message: 'Best deals on bulk salad greens and vegetables.',
     icon: Salad
   },
   {
-    heading: 'Bakery essentials',
+    heading: 'Essential bakery supplies for wholesale',
     message: 'What bakery supplies are available for wholesale?',
     icon: Cookie
   },
   {
-    heading: 'Organic produce',
+    heading: 'Organic produce in bulk quantities',
     message: 'Show me organic fruits and vegetables in bulk.',
     icon: Apple
   },
   {
-    heading: 'Sandwich station',
+    heading: 'Complete sandwich station setup essentials',
     message: 'Everything needed for a sandwich station setup.',
     icon: Sandwich
   },
   {
-    heading: 'Frozen desserts',
+    heading: 'Frozen desserts for bulk orders',
     message: 'What frozen desserts do you offer in bulk?',
     icon: IceCream
   },
   {
-    heading: 'Catering supplies',
+    heading: 'Essential supplies for catering businesses',
     message: 'Essential items for catering businesses.',
     icon: Package
   }
