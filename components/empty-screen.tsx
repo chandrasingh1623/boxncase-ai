@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
-import { Apple, Coffee, Cookie, IceCream, Package, Pizza, Salad, Sandwich, ShoppingCart, TrendingUp, Users } from 'lucide-react'
+import { Apple, Coffee, Cookie, IceCream, Package, Pizza, Salad, Sandwich, ShoppingCart, Store, TrendingUp, Users, Zap } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Waves } from '@/components/ui/waves'
@@ -71,6 +71,32 @@ const allExampleMessages = [
   }
 ]
 
+const rotatingMessagesButton1 = [
+  {
+    heading: 'Quick-turn pantry staples for corner stores',
+    message: 'Show me quick-turn pantry staples for corner stores.',
+    icon: Store
+  },
+  {
+    heading: 'New arrivals already trending in c-stores',
+    message: 'What new arrivals are trending in convenience stores?',
+    icon: Store
+  }
+]
+
+const rotatingMessagesButton2 = [
+  {
+    heading: 'Countertop bestsellers in mixed cases',
+    message: 'Show me countertop bestsellers available in mixed cases.',
+    icon: Zap
+  },
+  {
+    heading: 'Trending single-serve drinks that turn fast',
+    message: 'What single-serve drinks are trending and turning fast?',
+    icon: Zap
+  }
+]
+
 export function EmptyScreen({
   submitMessage,
   className
@@ -80,6 +106,9 @@ export function EmptyScreen({
 }) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
+  const [rotatingIndex1, setRotatingIndex1] = useState(0)
+  const [rotatingIndex2, setRotatingIndex2] = useState(0)
+  const [isRotatingAnimating, setIsRotatingAnimating] = useState(false)
 
   const getCurrentMessages = () => {
     const messages = []
@@ -97,6 +126,23 @@ export function EmptyScreen({
         setCurrentIndex((prev) => (prev + 4) % allExampleMessages.length)
         setTimeout(() => {
           setIsAnimating(false)
+        }, 50)
+      }, 300)
+    }, 5000) // Rotate every 5 seconds
+
+    return () => clearInterval(interval)
+  }, [])
+
+  // Rotation for the two new buttons
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsRotatingAnimating(true)
+      
+      setTimeout(() => {
+        setRotatingIndex1((prev) => (prev + 1) % rotatingMessagesButton1.length)
+        setRotatingIndex2((prev) => (prev + 1) % rotatingMessagesButton2.length)
+        setTimeout(() => {
+          setIsRotatingAnimating(false)
         }, 50)
       }, 300)
     }, 5000) // Rotate every 5 seconds
@@ -127,24 +173,65 @@ export function EmptyScreen({
               <Button
                 key={index}
                 variant="outline"
-                className="h-auto p-4 justify-start text-left hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+                className="h-auto p-4 justify-center text-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
                 onClick={async () => {
                   submitMessage(message.message)
                 }}
               >
                 <div 
-                  className={`flex items-center w-full transition-all duration-300 ${
+                  className={`flex items-center justify-center w-full transition-all duration-300 ${
                     isAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
                   }`}
                 >
-                  <Icon size={20} className="mr-3 text-muted-foreground shrink-0" />
-                  <span className="text-sm text-muted-foreground truncate">
+                  <Icon size={20} className="mr-2 text-muted-foreground shrink-0" />
+                  <span className="text-sm text-muted-foreground">
                     {message.heading}
                   </span>
                 </div>
               </Button>
             )
           })}
+        </div>
+        
+        {/* Two additional rotating buttons */}
+        <div className="grid gap-2 sm:grid-cols-2 mt-2">
+          <Button
+            variant="outline"
+            className="h-auto p-4 justify-center text-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+            onClick={async () => {
+              submitMessage(rotatingMessagesButton1[rotatingIndex1].message)
+            }}
+          >
+            <div 
+              className={`flex items-center justify-center w-full transition-all duration-300 ${
+                isRotatingAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
+              }`}
+            >
+              <Store size={20} className="mr-2 text-muted-foreground shrink-0" />
+              <span className="text-sm text-muted-foreground">
+                {rotatingMessagesButton1[rotatingIndex1].heading}
+              </span>
+            </div>
+          </Button>
+          
+          <Button
+            variant="outline"
+            className="h-auto p-4 justify-center text-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+            onClick={async () => {
+              submitMessage(rotatingMessagesButton2[rotatingIndex2].message)
+            }}
+          >
+            <div 
+              className={`flex items-center justify-center w-full transition-all duration-300 ${
+                isRotatingAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
+              }`}
+            >
+              <Zap size={20} className="mr-2 text-muted-foreground shrink-0" />
+              <span className="text-sm text-muted-foreground">
+                {rotatingMessagesButton2[rotatingIndex2].heading}
+              </span>
+            </div>
+          </Button>
         </div>
       </div>
     </div>
