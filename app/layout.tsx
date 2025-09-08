@@ -10,6 +10,7 @@ import { Toaster } from '@/components/ui/sonner'
 
 import ArtifactRoot from '@/components/artifact/artifact-root'
 import Header from '@/components/header'
+import { OnboardingHelpButton,OnboardingTour } from '@/components/onboarding-tour'
 import { ThemeProvider } from '@/components/theme-provider'
 
 import './globals.css'
@@ -85,6 +86,8 @@ export default async function RootLayout({
           </div>
           <Toaster />
           <Analytics />
+          <OnboardingTour />
+          <OnboardingHelpButton />
         </ThemeProvider>
       </body>
     </html>
