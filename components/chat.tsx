@@ -5,12 +5,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useChat } from '@ai-sdk/react'
 import { ChatRequestOptions } from 'ai'
 import { Message } from 'ai/react'
+import { motion } from 'framer-motion'
+import { ChevronRight } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { CHAT_ID } from '@/lib/constants'
 import { Model } from '@/lib/types/models'
 import { cn } from '@/lib/utils'
 
+import { BusinessView } from './business-view'
 import { ChatContainer } from './chat-container'
 import { ChatMessages } from './chat-messages'
 import { ChatPanel } from './chat-panel'
@@ -37,6 +40,7 @@ export function Chat({
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const [isAtBottom, setIsAtBottom] = useState(true)
   const [isResetting, setIsResetting] = useState(false)
+  const [showBusinessView, setShowBusinessView] = useState(false)
 
   const {
     messages,
@@ -208,37 +212,62 @@ export function Chat({
     handleSubmit(e)
   }
 
+  // Custom input change handler that exits business view when typing
+  const handleInputChangeWithBusinessExit = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    // If we're in business view and user starts typing, exit business view
+    if (showBusinessView && e.target.value.length > 0) {
+      setShowBusinessView(false)
+    }
+    handleInputChange(e)
+  }
+
   return (
     <div className="relative flex h-full min-w-0 flex-1">
-      <ChatContainer hasMessages={messages.length > 0} isResetting={isResetting}>
-        {(messages.length === 0 && !isResetting) || (isResetting && messages.length === 0) ? (
-          <EmptyScreen
-            submitMessage={(message: string) => {
-              append({
-                role: 'user',
-                content: message
-              })
-            }}
-          />
+      <ChatContainer 
+        hasMessages={messages.length > 0} 
+        isResetting={isResetting}
+        showBusinessView={showBusinessView}
+        onBusinessViewToggle={() => setShowBusinessView(!showBusinessView)}
+      >
+        {showBusinessView ? (
+          <motion.div
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <BusinessView onBack={() => setShowBusinessView(false)} />
+          </motion.div>
         ) : (
-          <div ref={scrollContainerRef} onScroll={handleScroll} className="h-full overflow-y-auto">
-            <ChatMessages
-              sections={sections}
-              data={data}
-              onQuerySelect={onQuerySelect}
-              isLoading={isLoading}
-              chatId={id}
-              addToolResult={addToolResult}
-              scrollContainerRef={scrollContainerRef}
-              onUpdateMessage={handleUpdateAndReloadMessage}
-              reload={handleReloadFrom}
+          (messages.length === 0 && !isResetting) || (isResetting && messages.length === 0) ? (
+            <EmptyScreen
+              submitMessage={(message: string) => {
+                append({
+                  role: 'user',
+                  content: message
+                })
+              }}
             />
-          </div>
+          ) : (
+            <div ref={scrollContainerRef} onScroll={handleScroll} className="h-full overflow-y-auto">
+              <ChatMessages
+                sections={sections}
+                data={data}
+                onQuerySelect={onQuerySelect}
+                isLoading={isLoading}
+                chatId={id}
+                addToolResult={addToolResult}
+                scrollContainerRef={scrollContainerRef}
+                onUpdateMessage={handleUpdateAndReloadMessage}
+                reload={handleReloadFrom}
+              />
+            </div>
+          )
         )}
       </ChatContainer>
       <ChatPanel
         input={input}
-        handleInputChange={handleInputChange}
+        handleInputChange={handleInputChangeWithBusinessExit}
         handleSubmit={onSubmit}
         isLoading={isLoading}
         messages={messages}

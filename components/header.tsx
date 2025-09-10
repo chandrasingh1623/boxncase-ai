@@ -1,6 +1,5 @@
 'use client'
 
-// import Link from 'next/link' // No longer needed directly here for Sign In button
 import React from 'react'
 
 import { User } from '@supabase/supabase-js'

@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 
+import { ChevronRight } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
 
 import { Waves } from '@/components/ui/waves'
@@ -11,9 +13,11 @@ interface ChatContainerProps {
   children: React.ReactNode
   hasMessages: boolean
   isResetting?: boolean
+  showBusinessView?: boolean
+  onBusinessViewToggle?: () => void
 }
 
-export function ChatContainer({ children, hasMessages, isResetting = false }: ChatContainerProps) {
+export function ChatContainer({ children, hasMessages, isResetting = false, showBusinessView, onBusinessViewToggle }: ChatContainerProps) {
   const [previousHasMessages, setPreviousHasMessages] = useState(hasMessages)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [showMessages, setShowMessages] = useState(hasMessages)
@@ -115,6 +119,23 @@ export function ChatContainer({ children, hasMessages, isResetting = false }: Ch
               overflow: 'hidden'
             }}
           >
+            {/* Reseller/Retailer button - inside container, only show when empty state is showing */}
+            {onBusinessViewToggle && showEmptyState && (
+              <div className={cn(
+                "absolute top-4 left-4 z-10",
+                isTransitioning && "empty-state-fade-in",
+                isFadingOut && "empty-state-fade-out"
+              )}>
+                <button 
+                  onClick={onBusinessViewToggle}
+                  className="text-sm font-medium text-[#3264B7] hover:text-[#4CAF50] transition-colors duration-300 flex items-center gap-1"
+                >
+                  {showBusinessView && <ChevronRight className="w-4 h-4 rotate-180" />}
+                  {showBusinessView ? 'Back' : 'Are you a Reseller/Retailer?'}
+                </button>
+              </div>
+            )}
+
             {/* Powered by BNC - inside container */}
             {showEmptyState && (
               <div className={cn(

@@ -27,6 +27,14 @@ const TOUR_STEPS: TourStep[] = [
     showSpotlight: false
   },
   {
+    id: 'reseller',
+    title: 'For Resellers & Retailers',
+    description: 'Are you a business owner? Click here for a personalized experience with bulk pricing, trending products, and tools designed for your business type.',
+    target: '.absolute.top-4.left-4 button',
+    position: 'right',
+    showSpotlight: true
+  },
+  {
     id: 'prompts',
     title: 'Quick-Start Prompts',
     description: 'These rotate every 5 seconds with trending queries from other buyers. Click any to instantly search.',
@@ -170,7 +178,16 @@ export function OnboardingTour() {
       }
     } else if (step.position === 'left') {
       position.right = viewportWidth - targetBounds.left + padding
-      position.top = Math.max(padding, targetBounds.top + (targetBounds.height / 2) - (tourHeight / 2))
+      // For the reset button, position it higher to avoid being at the bottom
+      if (step.id === 'reset') {
+        position.top = Math.max(padding, targetBounds.top - tourHeight - padding)
+        if (position.top < padding) {
+          // If not enough space above, position it to the side but higher up
+          position.top = Math.max(padding, targetBounds.top - 100)
+        }
+      } else {
+        position.top = Math.max(padding, targetBounds.top + (targetBounds.height / 2) - (tourHeight / 2))
+      }
     } else if (step.position === 'right') {
       position.left = targetBounds.right + padding
       position.top = Math.max(padding, targetBounds.top + (targetBounds.height / 2) - (tourHeight / 2))
@@ -288,10 +305,10 @@ export function OnboardingTour() {
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.3 }}
             className={cn(
-              "fixed z-[10001] bg-white rounded-xl shadow-2xl p-6 max-w-md w-full",
+              "fixed z-[10001] bg-white rounded-xl shadow-2xl p-6 w-[448px]",
               step.position === 'center' && "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
             )}
-            style={step.position === 'center' ? {} : getTourPosition()}
+            style={step.position !== 'center' ? getTourPosition() : {}}
           >
             {/* Progress dots */}
             <div className="flex justify-center gap-1 mb-4">
