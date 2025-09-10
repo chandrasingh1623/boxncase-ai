@@ -13,6 +13,12 @@ import { cn } from '@/lib/utils'
 import { useArtifact } from './artifact/artifact-context'
 import { Button } from './ui/button'
 import { IconLogo } from './ui/icons'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from './ui/tooltip'
 import { EmptyScreen } from './empty-screen'
 import { ModelSelector } from './model-selector'
 import { SearchModeToggle } from './search-mode-toggle'
@@ -208,18 +214,31 @@ export function ChatPanel({
               <SearchModeToggle />
             </div>
             <div className="flex items-center gap-2">
-              {messages.length > 0 && (
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={handleNewChat}
-                  className="shrink-0 rounded-full group"
-                  type="button"
-                  disabled={isLoading || isToolInvocationInProgress()}
-                >
-                  <MessageCirclePlus className="size-4 group-hover:rotate-12 transition-all" />
-                </Button>
-              )}
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={handleNewChat}
+                      className={cn(
+                        "shrink-0 rounded-full group transition-opacity",
+                        messages.length === 0 && "opacity-50 cursor-default"
+                      )}
+                      type="button"
+                      disabled={isLoading || isToolInvocationInProgress() || messages.length === 0}
+                      aria-label="Start new chat"
+                    >
+                      <MessageCirclePlus className="size-4 group-hover:rotate-12 transition-all" />
+                    </Button>
+                  </TooltipTrigger>
+                  {messages.length === 0 && (
+                    <TooltipContent>
+                      <p>Start typing to enable new chat</p>
+                    </TooltipContent>
+                  )}
+                </Tooltip>
+              </TooltipProvider>
               <Button
                 type={isLoading ? 'button' : 'submit'}
                 size={'icon'}
