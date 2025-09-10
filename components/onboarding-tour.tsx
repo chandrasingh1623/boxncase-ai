@@ -124,27 +124,85 @@ export function OnboardingTour() {
   // Respect prefers-reduced-motion
   const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  // Calculate safe position for tour content
+  const getTourPosition = () => {
+    if (!targetBounds || step.position === 'center') return {}
+    
+    const tourWidth = 448 // max-w-md
+    const tourHeight = 300 // approximate height
+    const padding = 20
+    const viewportHeight = window.innerHeight
+    const viewportWidth = window.innerWidth
+    
+    let position: any = {}
+    
+    if (step.position === 'top') {
+      const topPosition = targetBounds.bottom + padding
+      const bottomSpace = viewportHeight - topPosition - tourHeight
+      
+      if (bottomSpace < padding) {
+        // Not enough space below, show above
+        position.bottom = viewportHeight - targetBounds.top + padding
+      } else {
+        position.top = topPosition
+      }
+      
+      // Center horizontally but keep on screen
+      const leftPosition = targetBounds.left + (targetBounds.width / 2) - (tourWidth / 2)
+      if (leftPosition < padding) {
+        position.left = padding
+      } else if (leftPosition + tourWidth > viewportWidth - padding) {
+        position.right = padding
+      } else {
+        position.left = leftPosition
+      }
+    } else if (step.position === 'bottom') {
+      position.bottom = viewportHeight - targetBounds.top + padding
+      
+      // Center horizontally but keep on screen
+      const leftPosition = targetBounds.left + (targetBounds.width / 2) - (tourWidth / 2)
+      if (leftPosition < padding) {
+        position.left = padding
+      } else if (leftPosition + tourWidth > viewportWidth - padding) {
+        position.right = padding
+      } else {
+        position.left = leftPosition
+      }
+    } else if (step.position === 'left') {
+      position.right = viewportWidth - targetBounds.left + padding
+      position.top = Math.max(padding, targetBounds.top + (targetBounds.height / 2) - (tourHeight / 2))
+    } else if (step.position === 'right') {
+      position.left = targetBounds.right + padding
+      position.top = Math.max(padding, targetBounds.top + (targetBounds.height / 2) - (tourHeight / 2))
+    }
+    
+    return position
+  }
+
   if (!isOpen) return null
 
   return (
     <AnimatePresence>
       {isOpen && (
         <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9998] bg-black/50 backdrop-blur-sm"
-            onClick={handleSkip}
-          />
+          {/* Backdrop blur - only apply where there's no spotlight */}
+          {!step.showSpotlight && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[9998] bg-black/50 backdrop-blur-sm"
+              onClick={handleSkip}
+            />
+          )}
 
-          {/* Spotlight overlay with cutout */}
+          {/* Spotlight overlay with cutout - no blur */}
           {step.showSpotlight && targetBounds && (
             <svg
-              className="fixed inset-0 z-[9999] pointer-events-none"
+              className="fixed inset-0 z-[9999]"
               width="100%"
               height="100%"
+              onClick={handleSkip}
             >
               <defs>
                 <mask id="spotlight-mask">
@@ -167,8 +225,9 @@ export function OnboardingTour() {
                 y="0"
                 width="100%"
                 height="100%"
-                fill="rgba(0, 0, 0, 0.5)"
+                fill="rgba(0, 0, 0, 0.7)"
                 mask="url(#spotlight-mask)"
+                onClick={handleSkip}
               />
             </svg>
           )}
@@ -229,19 +288,10 @@ export function OnboardingTour() {
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.3 }}
             className={cn(
-              "fixed z-[10001] bg-white rounded-xl shadow-2xl p-6 max-w-md w-full mx-4",
-              step.position === 'center' && "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2",
-              step.position === 'top' && targetBounds && `left-1/2 -translate-x-1/2`,
-              step.position === 'bottom' && targetBounds && `left-1/2 -translate-x-1/2`,
-              step.position === 'left' && targetBounds && `top-1/2 -translate-y-1/2`,
-              step.position === 'right' && targetBounds && `top-1/2 -translate-y-1/2`
+              "fixed z-[10001] bg-white rounded-xl shadow-2xl p-6 max-w-md w-full",
+              step.position === 'center' && "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
             )}
-            style={{
-              ...(step.position === 'top' && targetBounds && { top: targetBounds.bottom + 20 }),
-              ...(step.position === 'bottom' && targetBounds && { bottom: window.innerHeight - targetBounds.top + 20 }),
-              ...(step.position === 'left' && targetBounds && { right: window.innerWidth - targetBounds.left + 20 }),
-              ...(step.position === 'right' && targetBounds && { left: targetBounds.right + 20 })
-            }}
+            style={step.position === 'center' ? {} : getTourPosition()}
           >
             {/* Progress dots */}
             <div className="flex justify-center gap-1 mb-4">
