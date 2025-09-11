@@ -151,8 +151,8 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="h-screen overflow-y-auto bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -185,41 +185,41 @@ export default function ProductsPage() {
           </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mb-8">
           {sortedProducts.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-lg border border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-lg p-4 sm:p-5 flex flex-col h-full"
+              className="bg-white rounded-lg border border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-lg p-3 flex flex-col"
             >
-              <div className="flex justify-between items-start mb-2">
-                <div className="text-2xl sm:text-3xl">{product.image}</div>
-                <div className="flex items-center gap-1 text-xs text-gray-600">
-                  <span className="text-xs">{getTrendIcon(product.trend)}</span>
+              <div className="flex justify-between items-start mb-1">
+                <div className="text-xl">{product.image}</div>
+                <div className="flex items-center gap-0.5 text-[10px] text-gray-600">
+                  <span className="text-[10px]">{getTrendIcon(product.trend)}</span>
                   <span className="font-medium">{product.popularity}%</span>
                 </div>
               </div>
               
-              <h3 className="font-semibold text-xs sm:text-sm mb-1 line-clamp-2">{product.name}</h3>
-              <p className="text-xs text-gray-500 mb-1">{product.category}</p>
-              <p className="text-xs text-gray-600 mb-2 line-clamp-2 flex-grow">{product.description}</p>
+              <h3 className="font-semibold text-xs mb-0.5 line-clamp-1">{product.name}</h3>
+              <p className="text-[10px] text-gray-500 mb-0.5">{product.category}</p>
+              <p className="text-[10px] text-gray-600 mb-1 line-clamp-2 flex-grow">{product.description}</p>
               
-              <div className="flex justify-between items-center mb-2 mt-auto">
-                <span className="text-base sm:text-lg font-bold text-[#3264B7]">{product.price}</span>
-                <div className="flex items-center gap-1">
-                  <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                  <span className="text-xs text-gray-600">Popular</span>
+              <div className="flex justify-between items-center mb-1 mt-auto">
+                <span className="text-sm font-bold text-[#3264B7]">{product.price}</span>
+                <div className="flex items-center gap-0.5">
+                  <Star className="w-2.5 h-2.5 fill-yellow-400 text-yellow-400" />
+                  <span className="text-[10px] text-gray-600">Popular</span>
                 </div>
               </div>
 
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full bg-gradient-to-r from-[#3264B7] to-[#4CAF50] text-white py-1.5 px-3 rounded-md text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-1"
+                className="w-full bg-gradient-to-r from-[#3264B7] to-[#4CAF50] text-white py-1 px-2 rounded text-[11px] font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-0.5"
               >
-                <ShoppingCart className="w-3 h-3" />
+                <ShoppingCart className="w-2.5 h-2.5" />
                 Add
               </motion.button>
             </motion.div>
@@ -230,7 +230,7 @@ export default function ProductsPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.8 }}
-            className="mt-12 mb-8 p-6 bg-white rounded-xl shadow-sm border border-gray-100"
+            className="mt-8 mb-6 p-4 bg-white rounded-lg shadow-sm border border-gray-100"
           >
             <div className="flex items-start gap-4">
               <Package className="w-8 h-8 text-[#3264B7] flex-shrink-0 mt-1" />
