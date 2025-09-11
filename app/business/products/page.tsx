@@ -151,15 +151,14 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col">
-      <div className="flex-1 overflow-y-auto">
-        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="mb-6">
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="mb-8">
           <button
             onClick={handleBack}
             className="mb-3 text-[#3264B7] hover:text-[#4CAF50] transition-colors flex items-center gap-2 text-sm"
@@ -184,16 +183,16 @@ export default function ProductsPage() {
               Start Over
             </button>
           </div>
-        </div>
+          </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
           {sortedProducts.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-lg border-2 border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-xl p-3 sm:p-4 flex flex-col"
+              className="bg-white rounded-lg border border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-lg p-4 sm:p-5 flex flex-col h-full"
             >
               <div className="flex justify-between items-start mb-2">
                 <div className="text-2xl sm:text-3xl">{product.image}</div>
@@ -227,24 +226,23 @@ export default function ProductsPage() {
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.8 }}
-          className="mt-12 p-6 bg-gray-50 rounded-xl"
-        >
-          <div className="flex items-start gap-4">
-            <Package className="w-8 h-8 text-[#3264B7] flex-shrink-0 mt-1" />
-            <div>
-              <h3 className="font-semibold text-lg mb-2">Bulk Ordering Available</h3>
-              <p className="text-gray-600">
-                These products are available for wholesale ordering. Contact your BoxNCase representative for bulk pricing and special deals tailored to your {userDetails.subcategory?.replace(/-/g, ' ')} business.
-              </p>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.8 }}
+            className="mt-12 mb-8 p-6 bg-white rounded-xl shadow-sm border border-gray-100"
+          >
+            <div className="flex items-start gap-4">
+              <Package className="w-8 h-8 text-[#3264B7] flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="font-semibold text-lg mb-2">Bulk Ordering Available</h3>
+                <p className="text-gray-600">
+                  These products are available for wholesale ordering. Contact your BoxNCase representative for bulk pricing and special deals tailored to your {userDetails.subcategory?.replace(/-/g, ' ')} business.
+                </p>
+              </div>
             </div>
-          </div>
-        </motion.div>
           </motion.div>
-        </div>
+        </motion.div>
       </div>
     </div>
   )
