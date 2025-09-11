@@ -151,14 +151,15 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="min-h-screen overflow-y-auto">
-      <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-        <div className="mb-6">
+    <div className="h-screen overflow-hidden flex flex-col">
+      <div className="flex-1 overflow-y-auto">
+        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="mb-6">
           <button
             onClick={handleBack}
             className="mb-3 text-[#3264B7] hover:text-[#4CAF50] transition-colors flex items-center gap-2 text-sm"
@@ -185,14 +186,14 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-fr">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {sortedProducts.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-lg border-2 border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-xl p-3 sm:p-4 flex flex-col h-full"
+              className="bg-white rounded-lg border-2 border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-xl p-3 sm:p-4 flex flex-col"
             >
               <div className="flex justify-between items-start mb-2">
                 <div className="text-2xl sm:text-3xl">{product.image}</div>
@@ -242,7 +243,8 @@ export default function ProductsPage() {
             </div>
           </div>
         </motion.div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </div>
   )

@@ -18,7 +18,6 @@ const retailSubcategories = [
   { id: 'discount', name: 'Discount Store (Dollar)', icon: Store },
   { id: 'grocery-prepared', name: 'Grocery w/Prepared Food', icon: Store },
   { id: 'fish', name: 'Fish Market', icon: Store },
-  { id: 'liquor', name: 'Liquor Store', icon: Store },
   { id: 'pharmacy', name: 'Pharmacy', icon: Store },
   { id: 'variety', name: 'Variety/Hardware Store', icon: Store },
   { id: 'pet', name: 'Pet Store or Veterinarian', icon: Store },
@@ -58,7 +57,7 @@ export default function BusinessPage() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-8 max-w-6xl mx-auto">
+    <div className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
       <AnimatePresence mode="wait">
         {!selectedCategory ? (
           <motion.div
@@ -69,7 +68,7 @@ export default function BusinessPage() {
             transition={{ duration: 0.5 }}
             className="w-full text-center"
           >
-            <h1 className="text-5xl font-bold mb-12 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-8 sm:mb-12 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
               Tailored to your business needs
             </h1>
             

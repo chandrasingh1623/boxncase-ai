@@ -300,13 +300,13 @@ export function OnboardingTour() {
             aria-modal="true"
             aria-labelledby="tour-title"
             aria-describedby="tour-description"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3 }}
             className={cn(
               "fixed z-[10001] bg-white rounded-xl shadow-2xl p-6",
-              step.position === 'center' ? "w-full max-w-2xl left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" : "w-[448px]"
+              step.position === 'center' ? "inset-0 m-auto w-[90vw] max-w-md h-fit" : "w-[448px]"
             )}
             style={step.position !== 'center' ? getTourPosition() : {}}
           >
