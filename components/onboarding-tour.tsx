@@ -306,7 +306,7 @@ export function OnboardingTour() {
             transition={{ duration: 0.3 }}
             className={cn(
               "fixed z-[10001] bg-white rounded-xl shadow-2xl p-6",
-              step.position === 'center' ? "w-full max-w-lg left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2" : "w-[448px]"
+              step.position === 'center' ? "w-full max-w-2xl left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" : "w-[448px]"
             )}
             style={step.position !== 'center' ? getTourPosition() : {}}
           >

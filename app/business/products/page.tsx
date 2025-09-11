@@ -151,12 +151,13 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="min-h-screen p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
+    <div className="min-h-screen overflow-y-auto">
+      <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
         <div className="mb-6">
           <button
             onClick={handleBack}
@@ -184,42 +185,42 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-fr">
           {sortedProducts.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-lg sm:rounded-xl border-2 border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-xl p-3 sm:p-4 lg:p-5"
+              className="bg-white rounded-lg border-2 border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-xl p-3 sm:p-4 flex flex-col h-full"
             >
-              <div className="flex justify-between items-start mb-3">
-                <div className="text-3xl sm:text-4xl lg:text-5xl">{product.image}</div>
-                <div className="flex items-center gap-1 text-xs sm:text-sm text-gray-600">
-                  <span>{getTrendIcon(product.trend)}</span>
+              <div className="flex justify-between items-start mb-2">
+                <div className="text-2xl sm:text-3xl">{product.image}</div>
+                <div className="flex items-center gap-1 text-xs text-gray-600">
+                  <span className="text-xs">{getTrendIcon(product.trend)}</span>
                   <span className="font-medium">{product.popularity}%</span>
                 </div>
               </div>
               
-              <h3 className="font-semibold text-sm sm:text-base lg:text-lg mb-1 line-clamp-2">{product.name}</h3>
-              <p className="text-xs sm:text-sm text-gray-500 mb-1">{product.category}</p>
-              <p className="text-xs sm:text-sm text-gray-600 mb-3 line-clamp-2">{product.description}</p>
+              <h3 className="font-semibold text-xs sm:text-sm mb-1 line-clamp-2">{product.name}</h3>
+              <p className="text-xs text-gray-500 mb-1">{product.category}</p>
+              <p className="text-xs text-gray-600 mb-2 line-clamp-2 flex-grow">{product.description}</p>
               
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <span className="text-lg sm:text-xl lg:text-2xl font-bold text-[#3264B7]">{product.price}</span>
+              <div className="flex justify-between items-center mb-2 mt-auto">
+                <span className="text-base sm:text-lg font-bold text-[#3264B7]">{product.price}</span>
                 <div className="flex items-center gap-1">
-                  <Star className="w-3 h-3 sm:w-4 sm:h-4 fill-yellow-400 text-yellow-400" />
-                  <span className="text-xs sm:text-sm text-gray-600">Popular</span>
+                  <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                  <span className="text-xs text-gray-600">Popular</span>
                 </div>
               </div>
 
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-full mt-3 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] text-white py-1.5 sm:py-2 px-3 sm:px-4 rounded-md sm:rounded-lg text-xs sm:text-sm lg:text-base font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-1 sm:gap-2"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full bg-gradient-to-r from-[#3264B7] to-[#4CAF50] text-white py-1.5 px-3 rounded-md text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity flex items-center justify-center gap-1"
               >
-                <ShoppingCart className="w-3 h-3 sm:w-4 sm:h-4" />
-                Add to Order
+                <ShoppingCart className="w-3 h-3" />
+                Add
               </motion.button>
             </motion.div>
           ))}
@@ -241,7 +242,8 @@ export default function ProductsPage() {
             </div>
           </div>
         </motion.div>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   )
 }
