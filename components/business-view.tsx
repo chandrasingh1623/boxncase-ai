@@ -339,48 +339,48 @@ export function BusinessView({ onBack }: BusinessViewProps) {
           >
             {/* Header section - fixed at top */}
             <div className="mb-4 pt-2">
-              <h2 className="text-lg font-bold mb-0.5 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
+              <h2 className="text-xl sm:text-lg font-bold mb-1 sm:mb-0.5 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
                 High-Selling Candy & Confectionery
               </h2>
-              <p className="text-gray-600 text-xs">
+              <p className="text-gray-600 text-sm sm:text-xs">
                 Top products for {zipcode} area
               </p>
             </div>
 
             {/* Products grid - scrollable */}
             <div className="flex-1 overflow-y-auto -mx-2 px-2">
-              <div className="grid grid-cols-2 gap-3 pb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3 pb-4">
                 {candyProducts.map((product, index) => (
                   <motion.div
                     key={product.id}
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.05 }}
-                    className="bg-white rounded-lg border border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-md p-3"
+                    className="bg-white rounded-lg border border-gray-200 hover:border-[#3264B7] transition-all duration-300 hover:shadow-md p-4 sm:p-3"
                   >
                     <div className="h-full flex flex-col">
                       {/* Product name and trend */}
-                      <div className="mb-2">
-                        <h3 className="font-semibold text-sm leading-tight">{product.name}</h3>
+                      <div className="mb-2 sm:mb-2">
+                        <h3 className="font-semibold text-base sm:text-sm leading-tight">{product.name}</h3>
                         {product.trend === 'up' && (
                           <span className="text-xs text-green-600">↑ Trending</span>
                         )}
                       </div>
                       
                       {/* Category and description */}
-                      <p className="text-xs text-gray-500 mb-1">{product.category}</p>
-                      <p className="text-xs text-gray-600 mb-2 line-clamp-2">{product.description}</p>
+                      <p className="text-sm sm:text-xs text-gray-500 mb-1">{product.category}</p>
+                      <p className="text-sm sm:text-xs text-gray-600 mb-3 sm:mb-2 line-clamp-2">{product.description}</p>
                       
                       {/* SKU and popularity */}
-                      <div className="text-xs text-gray-500 mb-2">
+                      <div className="text-sm sm:text-xs text-gray-500 mb-3 sm:mb-2">
                         <div>SKU: {product.sku}</div>
                         <div>{product.popularity}% popularity</div>
                       </div>
                       
                       {/* Price */}
                       <div className="mb-3 mt-auto">
-                        <span className="text-lg font-bold text-[#3264B7]">{product.price}</span>
-                        <span className="text-xs text-gray-500 ml-1">per unit</span>
+                        <span className="text-xl sm:text-lg font-bold text-[#3264B7]">{product.price}</span>
+                        <span className="text-sm sm:text-xs text-gray-500 ml-1">per unit</span>
                       </div>
                       
                       {/* CTA Button */}
@@ -388,7 +388,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
                         href={product.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block w-full text-center py-1.5 px-3 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] text-white rounded-md hover:opacity-90 transition-opacity text-xs font-medium"
+                        className="block w-full text-center py-2 sm:py-1.5 px-3 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] text-white rounded-md hover:opacity-90 transition-opacity text-sm sm:text-xs font-medium"
                       >
                         View Details →
                       </a>
@@ -402,8 +402,8 @@ export function BusinessView({ onBack }: BusinessViewProps) {
               <div className="flex items-start gap-3">
                 <Package className="w-5 h-5 text-[#3264B7] flex-shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-semibold text-sm mb-1">Bulk Ordering Available</h3>
-                  <p className="text-xs text-gray-600">
+                  <h3 className="font-semibold text-base sm:text-sm mb-1">Bulk Ordering Available</h3>
+                  <p className="text-sm sm:text-xs text-gray-600">
                     Contact your BoxNCase representative for bulk pricing tailored to your business.
                   </p>
                 </div>
