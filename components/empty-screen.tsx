@@ -109,18 +109,18 @@ export function EmptyScreen({
   return (
     <div className={`relative w-full max-w-3xl mx-auto px-6 py-6 md:px-8 md:py-8 ${className}`}>
       
-      <div className="text-center mb-6 pt-4">
-        <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent leading-normal pb-1">
+      <div className="text-center mb-4 sm:mb-6 pt-12 sm:pt-4">
+        <h1 className="mb-2 sm:mb-4 text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent leading-normal pb-1">
           Meet Your Culinary Copilot
         </h1>
         
-        <p className="mx-auto mb-8 max-w-2xl text-base text-muted-foreground">
+        <p className="mx-auto mb-4 sm:mb-8 max-w-2xl text-sm sm:text-base text-muted-foreground px-4 sm:px-0">
           Discover bulk food products, explore specialty items, and get personalized recommendations for your business
         </p>
       </div>
 
       <div className="w-full">
-        <h3 className="mb-4 text-sm font-medium text-muted-foreground text-center">
+        <h3 className="mb-3 sm:mb-4 text-xs sm:text-sm font-medium text-muted-foreground text-center">
           Try asking me:
         </h3>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -130,7 +130,7 @@ export function EmptyScreen({
               <Button
                 key={index}
                 variant="outline"
-                className="h-auto p-4 justify-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
+                className="h-auto p-3 sm:p-4 justify-center hover:bg-accent/80 bg-background/50 min-w-0 w-full relative overflow-hidden"
                 onClick={async () => {
                   submitMessage(message.message)
                 }}
@@ -140,8 +140,8 @@ export function EmptyScreen({
                     isAnimating ? 'opacity-0 translate-x-8' : 'opacity-100 translate-x-0'
                   }`}
                 >
-                  <Icon size={20} className="mr-2 text-muted-foreground shrink-0" />
-                  <span className="text-sm text-muted-foreground text-left">
+                  <Icon size={16} className="mr-2 text-muted-foreground shrink-0 sm:w-5 sm:h-5" />
+                  <span className="text-xs sm:text-sm text-muted-foreground text-left">
                     {message.heading}
                   </span>
                 </div>

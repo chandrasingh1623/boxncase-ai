@@ -104,7 +104,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 h-full flex items-center justify-center px-4">
+      <div className="relative z-10 h-full flex items-center justify-center px-4 pt-20 sm:pt-0">
         <div className="w-full max-w-3xl mx-auto">
           {/* Background container with animation */}
           <div 
@@ -114,7 +114,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
               isTransitioning && "container-shrink"
             )}
             style={{
-              height: hasMessages && !isTransitioning ? undefined : '500px',
+              height: hasMessages && !isTransitioning ? undefined : window.innerWidth < 640 ? '550px' : '500px',
               maxHeight: 'calc(100vh - 200px)',
               overflow: 'hidden'
             }}
@@ -122,15 +122,15 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
             {/* Reseller/Retailer button - inside container, only show when empty state is showing */}
             {onBusinessViewToggle && showEmptyState && (
               <div className={cn(
-                "absolute top-4 left-4 z-10",
+                "absolute top-2 sm:top-4 left-4 z-10",
                 isTransitioning && "empty-state-fade-in",
                 isFadingOut && "empty-state-fade-out"
               )}>
                 <button 
                   onClick={onBusinessViewToggle}
-                  className="text-sm font-medium text-[#3264B7] hover:text-[#4CAF50] transition-colors duration-300 flex items-center gap-1"
+                  className="text-xs sm:text-sm font-medium text-[#3264B7] hover:text-[#4CAF50] transition-colors duration-300 flex items-center gap-1"
                 >
-                  {showBusinessView && <ChevronRight className="w-4 h-4 rotate-180" />}
+                  {showBusinessView && <ChevronRight className="w-3 sm:w-4 h-3 sm:h-4 rotate-180" />}
                   {showBusinessView ? 'Back' : 'Are you a Reseller/Retailer?'}
                 </button>
               </div>
@@ -139,11 +139,11 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
             {/* Powered by BNC - inside container */}
             {showEmptyState && (
               <div className={cn(
-                "absolute top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground z-10",
+                "absolute top-2 sm:top-4 right-4 flex items-center gap-1 text-xs text-muted-foreground z-10",
                 isTransitioning && "empty-state-fade-in",
                 isFadingOut && "empty-state-fade-out"
               )}>
-                <span>Powered by</span>
+                <span className="hidden sm:inline">Powered by</span>
                 <Image 
                   src="/bnctriangle.png" 
                   alt="BNC" 

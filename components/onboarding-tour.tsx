@@ -77,6 +77,10 @@ export function OnboardingTour() {
 
   // Check if tour should show on mount
   useEffect(() => {
+    // Don't show tour on mobile devices
+    const isMobile = window.innerWidth < 640 // sm breakpoint
+    if (isMobile) return
+    
     const hasCompletedTour = localStorage.getItem(STORAGE_KEY)
     if (!hasCompletedTour) {
       // Delay to ensure page is loaded
@@ -419,7 +423,7 @@ export function OnboardingHelpButton() {
       variant="ghost"
       size="icon"
       onClick={handleOpenTour}
-      className="fixed bottom-6 right-6 z-50 rounded-full bg-white shadow-lg hover:shadow-xl transition-shadow"
+      className="fixed bottom-6 right-6 z-50 rounded-full bg-white shadow-lg hover:shadow-xl transition-shadow hidden sm:flex"
       aria-label="Show help tour"
     >
       <HelpCircle className="w-5 h-5 text-[#3264b7]" />
