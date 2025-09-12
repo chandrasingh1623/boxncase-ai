@@ -338,8 +338,8 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             className="w-full flex flex-col h-[500px]"
           >
             {/* Header section - fixed at top */}
-            <div className="mb-4">
-              <h2 className="text-xl font-bold mb-1 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
+            <div className="mb-4 pt-2">
+              <h2 className="text-lg font-bold mb-0.5 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
                 High-Selling Candy & Confectionery
               </h2>
               <p className="text-gray-600 text-xs">
