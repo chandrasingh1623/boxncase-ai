@@ -19,7 +19,6 @@ const retailSubcategories = [
   { id: 'discount', name: 'Discount Store (Dollar)', icon: Store },
   { id: 'grocery-prepared', name: 'Grocery w/Prepared Food', icon: Store },
   { id: 'fish', name: 'Fish Market', icon: Store },
-  { id: 'liquor', name: 'Liquor Store', icon: Store },
   { id: 'pharmacy', name: 'Pharmacy', icon: Store },
   { id: 'variety', name: 'Variety/Hardware Store', icon: Store },
   { id: 'pet', name: 'Pet Store or Veterinarian', icon: Store },
@@ -336,7 +335,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="w-full h-full flex flex-col"
+            className="w-full flex flex-col h-[500px]"
           >
             {/* Header section - fixed at top */}
             <div className="mb-4">
@@ -349,8 +348,8 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             </div>
 
             {/* Products grid - scrollable */}
-            <div className="flex-1 overflow-y-auto">
-              <div className="grid grid-cols-2 gap-3 pr-2">
+            <div className="flex-1 overflow-y-auto -mx-2 px-2">
+              <div className="grid grid-cols-2 gap-3 pb-4">
                 {candyProducts.map((product, index) => (
                   <motion.div
                     key={product.id}
