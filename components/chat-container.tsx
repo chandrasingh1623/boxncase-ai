@@ -111,10 +111,10 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
             className={cn(
               "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative",
               hasMessages && !isTransitioning && "container-grow",
-              isTransitioning && "container-shrink"
+              isTransitioning && "container-shrink",
+              !hasMessages && !isTransitioning && "h-[550px] sm:h-[500px]"
             )}
             style={{
-              height: hasMessages && !isTransitioning ? undefined : window.innerWidth < 640 ? '550px' : '500px',
               maxHeight: 'calc(100vh - 200px)',
               overflow: 'hidden'
             }}
