@@ -174,7 +174,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
 
 
   return (
-    <div className="relative w-full max-w-3xl mx-auto px-6 py-6 md:px-8 md:py-8 h-full overflow-hidden">
+    <div className="relative w-full max-w-3xl mx-auto px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 h-full overflow-y-auto sm:overflow-hidden">
 
       <AnimatePresence mode="wait">
         {currentView === 'category' && (

@@ -104,7 +104,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 h-full flex items-center justify-center px-4 pt-32 sm:pt-0">
+      <div className="relative z-10 h-full flex items-center justify-center px-4 pb-40 sm:pb-0 sm:pt-0">
         <div className="w-full max-w-3xl mx-auto">
           {/* Background container with animation */}
           <div 
@@ -112,12 +112,8 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
               "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative",
               hasMessages && !isTransitioning && "container-grow",
               isTransitioning && "container-shrink",
-              !hasMessages && !isTransitioning && "h-[550px] sm:h-[500px]"
+              !hasMessages && !isTransitioning && "h-[400px] sm:h-[500px] max-h-[calc(100vh-280px)] sm:max-h-[calc(100vh-200px)] overflow-y-auto sm:overflow-hidden"
             )}
-            style={{
-              maxHeight: 'calc(100vh - 200px)',
-              overflow: 'hidden'
-            }}
           >
             {/* Reseller/Retailer button - inside container, only show when empty state is showing */}
             {onBusinessViewToggle && showEmptyState && (

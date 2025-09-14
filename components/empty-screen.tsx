@@ -107,7 +107,7 @@ export function EmptyScreen({
 
 
   return (
-    <div className={`relative w-full max-w-3xl mx-auto px-6 py-6 md:px-8 md:py-8 ${className}`}>
+    <div className={`relative w-full max-w-3xl mx-auto px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 h-full overflow-y-auto sm:overflow-hidden ${className}`}>
       
       <div className="text-center mb-4 sm:mb-6 pt-12 sm:pt-4">
         <h1 className="mb-2 sm:mb-4 text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent leading-normal pb-1">
