@@ -174,7 +174,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
 
 
   return (
-    <div className="relative w-full max-w-3xl mx-auto px-6 py-6 md:px-8 md:py-8">
+    <div className="relative w-full max-w-3xl mx-auto px-6 py-6 md:px-8 md:py-8 h-full overflow-hidden">
 
       <AnimatePresence mode="wait">
         {currentView === 'category' && (
@@ -229,7 +229,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
               Select Your {selectedCategory === 'retail' ? 'Retail' : 'Hospitality'} Type
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-64 sm:max-h-96 overflow-y-auto overflow-x-hidden p-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[300px] sm:max-h-96 overflow-y-auto overflow-x-hidden p-1 scrollbar-thin">
               {(selectedCategory === 'retail' ? retailSubcategories : hospitalitySubcategories).map((subcategory) => {
                 const Icon = subcategory.icon
                 return (
@@ -335,7 +335,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="w-full flex flex-col h-[400px] sm:h-[500px]"
+            className="w-full flex flex-col h-full max-h-[400px] sm:max-h-[500px]"
           >
             {/* Header section - fixed at top */}
             <div className="mb-4 pt-2">
@@ -348,7 +348,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             </div>
 
             {/* Products grid - scrollable */}
-            <div className="flex-1 overflow-y-auto -mx-2 px-2">
+            <div className="flex-1 overflow-y-auto -mx-2 px-2 min-h-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3 pb-4">
                 {candyProducts.map((product, index) => (
                   <motion.div

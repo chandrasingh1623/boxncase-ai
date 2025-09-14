@@ -171,6 +171,29 @@
   animation: fadeInContent 0.5s ease-in-out forwards;
 }
 
+/* Custom scrollbar styles for mobile */
+@layer utilities {
+  @media (max-width: 640px) {
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 3px;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
 /* Delayed fade-in for empty state after shrink */
 .empty-state-fade-in {
   animation: fadeInEmptyState 0.6s ease-in-out both;

@@ -104,7 +104,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 h-full flex items-center justify-center px-4 pt-20 sm:pt-0">
+      <div className="relative z-10 h-full flex items-center justify-center px-4 pt-32 sm:pt-0">
         <div className="w-full max-w-3xl mx-auto">
           {/* Background container with animation */}
           <div 
@@ -143,7 +143,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
                 isTransitioning && "empty-state-fade-in",
                 isFadingOut && "empty-state-fade-out"
               )}>
-                <span className="hidden sm:inline">Powered by</span>
+                <span className="text-[10px] sm:text-xs">Powered by</span>
                 <Image 
                   src="/bnctriangle.png" 
                   alt="BNC" 
