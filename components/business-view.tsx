@@ -223,13 +223,14 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -100 }}
             transition={{ duration: 0.3 }}
-            className="pt-4"
+            className="pt-4 h-full flex flex-col max-h-full"
           >
-            <h2 className="text-2xl font-bold mb-6 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
+            <h2 className="text-2xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
               Select Your {selectedCategory === 'retail' ? 'Retail' : 'Hospitality'} Type
             </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[300px] sm:max-h-96 overflow-y-auto overflow-x-hidden p-1 scrollbar-thin">
+            <div className="flex-1 overflow-hidden bg-gray-50 sm:bg-transparent rounded-lg sm:rounded-none p-2 sm:p-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 h-full max-h-[300px] sm:max-h-96 overflow-y-auto overflow-x-hidden px-1">
               {(selectedCategory === 'retail' ? retailSubcategories : hospitalitySubcategories).map((subcategory) => {
                 const Icon = subcategory.icon
                 return (
@@ -249,6 +250,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
                   </motion.button>
                 )
               })}
+              </div>
             </div>
           </motion.div>
         )}
@@ -335,10 +337,10 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
-            className="w-full flex flex-col h-full max-h-[400px] sm:max-h-[500px]"
+            className="w-full flex flex-col h-full"
           >
             {/* Header section - fixed at top */}
-            <div className="mb-4 pt-2">
+            <div className="mb-3 sm:mb-4 pt-2">
               <h2 className="text-xl sm:text-lg font-bold mb-1 sm:mb-0.5 bg-gradient-to-r from-[#3264B7] to-[#4CAF50] bg-clip-text text-transparent">
                 High-Selling Candy & Confectionery
               </h2>
@@ -348,7 +350,8 @@ export function BusinessView({ onBack }: BusinessViewProps) {
             </div>
 
             {/* Products grid - scrollable */}
-            <div className="flex-1 overflow-y-auto -mx-2 px-2 min-h-0">
+            <div className="flex-1 overflow-hidden bg-gray-50 sm:bg-transparent rounded-lg sm:rounded-none p-2 sm:p-0">
+              <div className="h-full max-h-[calc(100%-60px)] sm:max-h-none overflow-y-auto -mx-2 px-2 min-h-0">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3 pb-4">
                 {candyProducts.map((product, index) => (
                   <motion.div
@@ -395,6 +398,7 @@ export function BusinessView({ onBack }: BusinessViewProps) {
                     </div>
                   </motion.div>
                 ))}
+              </div>
               </div>
             </div>
 

@@ -104,15 +104,15 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 h-full flex items-center justify-center px-4 pt-24 pb-24 sm:pt-0 sm:pb-0">
+      <div className="relative z-10 h-full flex items-center justify-center px-4 py-20 sm:py-0">
         <div className="w-full max-w-3xl mx-auto">
           {/* Background container with animation */}
           <div 
             className={cn(
               "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative",
-              "max-h-[calc(100vh-200px)] sm:max-h-none overflow-auto sm:overflow-hidden",
-              hasMessages && !isTransitioning && "sm:container-grow",
-              isTransitioning && "sm:container-shrink",
+              "overflow-hidden",
+              hasMessages && !isTransitioning && "container-grow max-h-[550px] sm:max-h-none",
+              isTransitioning && "container-shrink",
               !hasMessages && !isTransitioning && "h-[450px] sm:h-[500px]"
             )}
           >
