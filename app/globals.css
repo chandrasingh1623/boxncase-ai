@@ -124,6 +124,19 @@
   }
 }
 
+/* Mobile-specific growth animation */
+@media (max-width: 640px) {
+  @keyframes growHeight {
+    from {
+      height: 450px;
+    }
+    to {
+      height: calc(100vh - 200px);
+      max-height: 550px;
+    }
+  }
+}
+
 @keyframes shrinkHeight {
   from {
     height: 650px;
