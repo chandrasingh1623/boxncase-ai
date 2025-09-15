@@ -131,8 +131,8 @@
       height: 450px;
     }
     to {
-      height: calc(100vh - 200px);
-      max-height: 550px;
+      height: auto;
+      max-height: calc(100vh - 160px);
     }
   }
 }

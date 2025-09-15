@@ -110,8 +110,8 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
           <div 
             className={cn(
               "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative",
-              "overflow-hidden",
-              hasMessages && !isTransitioning && "container-grow max-h-[550px] sm:max-h-none",
+              "overflow-y-auto sm:overflow-hidden",
+              hasMessages && !isTransitioning && "container-grow max-h-[calc(100vh-160px)] sm:max-h-none",
               isTransitioning && "container-shrink",
               !hasMessages && !isTransitioning && "h-[450px] sm:h-[500px]"
             )}
@@ -167,11 +167,11 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
             {/* Chat content */}
             {showMessages && (
               <div className={cn(
-                "absolute inset-0",
+                "sm:absolute sm:inset-0",
                 hasMessages && !isTransitioning && "animate-in fade-in-0 duration-[1500ms] delay-1000",
                 isTransitioning && "animate-out fade-out-0 slide-out-to-top-4 duration-1000"
               )}>
-                <div className="p-4 md:p-6 h-full overflow-y-auto">
+                <div className="p-4 md:p-6 sm:h-full sm:overflow-y-auto">
                   {children}
                 </div>
               </div>
