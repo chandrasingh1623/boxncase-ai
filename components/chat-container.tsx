@@ -89,7 +89,7 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
         waveAmpY={15}
         xGap={15}
         yGap={45}
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none sm:pointer-events-auto"
       />
       
       {/* BNC Full Logo */}
@@ -104,14 +104,14 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 h-full overflow-y-auto sm:overflow-visible flex items-center sm:items-center justify-center px-4 py-20 sm:py-0">
-        <div className="w-full max-w-3xl mx-auto">
+      <div className="relative z-10 h-full flex items-start sm:items-center justify-center px-4 py-20 sm:py-0 overflow-y-auto sm:overflow-visible">
+        <div className="w-full max-w-3xl mx-auto my-auto sm:my-0">
           {/* Background container with animation */}
           <div 
             className={cn(
               "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative",
-              "sm:overflow-hidden",
-              hasMessages && !isTransitioning && "container-grow sm:max-h-none",
+              "overflow-y-auto sm:overflow-hidden",
+              hasMessages && !isTransitioning && "min-h-[500px] sm:min-h-0 container-grow",
               isTransitioning && "container-shrink",
               !hasMessages && !isTransitioning && "h-[450px] sm:h-[500px]"
             )}
