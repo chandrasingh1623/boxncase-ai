@@ -249,7 +249,7 @@ export function Chat({
               }}
             />
           ) : (
-            <div ref={scrollContainerRef} onScroll={handleScroll} className="h-full overflow-y-auto">
+            <div ref={scrollContainerRef} onScroll={handleScroll} className="h-full overflow-y-auto scrollbar-thin">
               <ChatMessages
                 sections={sections}
                 data={data}

@@ -104,13 +104,13 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
       </div>
       
       {/* Main Content */}
-      <div className="relative z-10 h-full flex items-start sm:items-center justify-center px-4 py-20 sm:py-0 overflow-y-auto sm:overflow-visible">
-        <div className="w-full max-w-3xl mx-auto my-auto sm:my-0">
+      <div className="relative z-10 h-full flex items-start sm:items-center justify-center px-4 py-20 sm:py-0 overflow-hidden">
+        <div className="w-full max-w-3xl mx-auto h-full sm:h-auto my-auto sm:my-0 flex flex-col">
           {/* Background container with animation */}
           <div 
             className={cn(
               "backdrop-blur-sm bg-background/80 rounded-2xl border border-border/50 shadow-2xl relative",
-              "overflow-y-auto sm:overflow-hidden",
+              "flex flex-col h-full sm:h-auto overflow-hidden",
               hasMessages && !isTransitioning && "min-h-[500px] sm:min-h-0 container-grow",
               isTransitioning && "container-shrink",
               !hasMessages && !isTransitioning && "h-[450px] sm:h-[500px]"
@@ -167,11 +167,11 @@ export function ChatContainer({ children, hasMessages, isResetting = false, show
             {/* Chat content */}
             {showMessages && (
               <div className={cn(
-                "sm:absolute sm:inset-0",
+                "flex-1 min-h-0 sm:absolute sm:inset-0",
                 hasMessages && !isTransitioning && "animate-in fade-in-0 duration-[1500ms] delay-1000",
                 isTransitioning && "animate-out fade-out-0 slide-out-to-top-4 duration-1000"
               )}>
-                <div className="p-4 md:p-6 sm:h-full sm:overflow-y-auto">
+                <div className="p-4 md:p-6 h-full overflow-y-auto sm:overflow-y-auto">
                   {children}
                 </div>
               </div>
